@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#102c43"/>
+      <stop offset="0.58" stop-color="#39717e"/>
+      <stop offset="1" stop-color="#9bb9a9"/>
+    </linearGradient>
+    <linearGradient id="church" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6dfc9"/>
+      <stop offset="1" stop-color="#b9c9bd"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#385b53"/>
+      <stop offset="1" stop-color="#142f37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1195" cy="205" r="115" fill="#e8d6a5" opacity=".22"/>
+  <path d="M0 530 Q290 410 565 505 T1115 485 T1600 505 V900 H0Z" fill="#537d78" opacity=".55"/>
+  <path d="M0 635 Q330 525 650 620 T1250 580 T1600 620 V900 H0Z" fill="url(#ground)"/>
+  <path d="M610 426 800 305 990 426V729H610Z" fill="url(#church)"/>
+  <path d="M563 432 800 282 1037 432 1007 454 800 325 593 454Z" fill="#263e4d"/>
+  <rect x="743" y="346" width="114" height="100" fill="#d8d1bb"/>
+  <path d="M744 346 800 302 856 346Z" fill="#263e4d"/>
+  <rect x="782" y="183" width="36" height="125" fill="#e2ddca"/>
+  <path d="M758 188 800 122 842 188Z" fill="#263e4d"/>
+  <rect x="786" y="151" width="28" height="8" rx="2" fill="#e8d6a5"/>
+  <rect x="796" y="137" width="8" height="36" rx="2" fill="#e8d6a5"/>
+  <rect x="650" y="468" width="52" height="105" rx="24" fill="#638d91"/>
+  <rect x="898" y="468" width="52" height="105" rx="24" fill="#638d91"/>
+  <path d="M665 566V494a11 11 0 0 1 22 0v72M913 566V494a11 11 0 0 1 22 0v72" fill="none" stroke="#d7d4c2" stroke-width="5" opacity=".75"/>
+  <path d="M770 729V628a30 30 0 0 1 60 0v101Z" fill="#254655"/>
+  <path d="M800 598v30M785 613h30" fill="none" stroke="#e8d6a5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M720 900 800 730 880 900Z" fill="#d3c9a9" opacity=".16"/>
+  <g fill="#18353b" opacity=".65">
+    <path d="M188 640h28v116h-28zM174 640l28-58 28 58z"/>
+    <path d="M1310 624h26v116h-26zM1295 624l28-59 28 59z"/>
+    <path d="M140 638h125v13H140zM1262 631h122v13h-122z"/>
+  </g>
+  <rect width="1600" height="900" fill="#102c43" opacity=".12"/>
+</svg>
