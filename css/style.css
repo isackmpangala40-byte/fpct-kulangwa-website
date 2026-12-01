@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#20283d;--muted:#697386;--gold:#e6bd35;--line:#eceef2}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+body{margin:0;font-family:Inter,Arial,sans-serif;font-size:17px;color:var(--ink);background:#fff}
 body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:url("../assets/images/fpct-logo.jpg") center center/clamp(280px,42vw,520px) auto no-repeat;opacity:.07}
 body.contact-body:before{display:none}
 a{text-decoration:none}
@@ -11,10 +11,11 @@ a{text-decoration:none}
 .brand-logo{width:88px;height:76px;object-fit:contain;flex:0 0 auto}
 img:not(.brand-logo){filter:brightness(1.1)}
 .brand-title{font-size:12px;line-height:1.35;font-weight:750;color:#20283d;letter-spacing:.1px}
+.brand-location{color:#2c8a47;font-size:.95em;font-weight:800}
 .brand-church-line{white-space:nowrap}
 .brand-church-icon{display:inline-block;width:18px;height:18px;margin-right:4px;color:#2c8a47;stroke-width:2.2;vertical-align:-.24em}
 .navbar-nav{gap:1px}
-.nav-link{border:0;background:transparent;color:#41495b!important;font-size:12.5px;font-weight:600;padding:12px 9px!important;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav-link{border:0;background:transparent;color:#41495b!important;font-size:13px;font-weight:600;padding:12px 9px!important;white-space:nowrap;transition:color .2s,background-color .2s}
 .nav-link:hover,.nav-link:focus,.nav-link.active{color:#111827!important}
 .nav-link.dropdown-toggle:after{vertical-align:middle;margin-left:7px}
 .contact-link{border:1px solid #dfe2e8;border-radius:24px;padding:9px 17px!important;margin-left:7px}
@@ -29,14 +30,14 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .chatbot-backgrounds:after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.72)}
 .hero-background-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .hero-background-slide.is-active{opacity:1}
-.hero-content{position:relative;z-index:1;max-width:850px;margin:auto}
+.hero-content{position:relative;z-index:1;width:100%;max-width:850px;margin:auto}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #e8eaf0;border-radius:30px;color:#515a6d;font-size:12px;font-weight:600;margin-bottom:28px;transition:.2s}
 .hero-eyebrow:hover{background:#f6f7f9}
-.hero-content h1{font-size:clamp(48px,7vw,86px);line-height:1.04;letter-spacing:-4px;font-weight:800;color:#fff;margin:0}
+.hero-content h1{font-size:clamp(34px,7vw,86px);line-height:1.04;letter-spacing:-.04em;font-weight:800;color:#fff;margin:0}
 .hero-content h1 span{color:#f0cf62}
-.hero-subtitle{font-size:clamp(17px,2vw,22px);font-weight:650;color:#fff;margin:18px 0 10px}
+.hero-subtitle{font-size:clamp(16px,2vw,22px);font-weight:650;line-height:1.5;color:#fff;margin:18px 0 10px}
 .hero-church-icon{display:inline-block;width:20px;height:20px;margin:0 6px;color:#6be184;stroke-width:2.2;vertical-align:-.22em}
-.hero-description{max-width:610px;margin:0 auto;color:rgba(255,255,255,.86);font-size:15px;line-height:1.8}
+.hero-description{max-width:610px;margin:0 auto;color:rgba(255,255,255,.9);font-size:16px;line-height:1.7}
 .hero-actions{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap}
 .hero-message-marquee{max-width:920px;margin:24px auto 0;overflow:hidden;color:#fff}
 .hero-message-track{display:flex;width:max-content;animation:heroMessageRight 22s linear infinite}
@@ -77,14 +78,15 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .seminar-topics-heading{margin-top:42px}
 .seminar-topics-heading h2{font-size:clamp(30px,5vw,42px);letter-spacing:-1.3px;font-weight:800;margin:12px 0;color:#20283d}
 .seminar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px!important}
-.seminar-card{height:100%}
+.seminar-card{height:100%;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.seminar-card:hover,.seminar-card:focus-within,.seminar-card:active{transform:translateY(-5px);border-color:#d6bb61;background:linear-gradient(145deg,#fff,#fffdf5);box-shadow:0 18px 38px rgba(27,36,56,.12)}
 .seminar-card .about-icon{margin-bottom:18px}
 .seminar-card h2{font-size:20px;letter-spacing:-.3px}
 .seminar-card p{font-size:13px}
 .seminar-home-link{display:flex;width:fit-content;margin:28px auto 0}
 .media-events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1120px!important}
 .event-card{height:100%;margin:0;overflow:hidden;border:1px solid #eceef2;border-radius:17px;background:#fff;box-shadow:0 12px 32px rgba(27,36,56,.07);transition:transform .22s,border-color .22s,box-shadow .22s}
-.event-card:hover{transform:translateY(-5px);border-color:#d6bb61;box-shadow:0 18px 38px rgba(27,36,56,.12)}
+.event-card:hover,.event-card:focus-within,.event-card:active{transform:translateY(-5px);border-color:#d6bb61;box-shadow:0 18px 38px rgba(27,36,56,.12)}
 .event-image-frame{display:grid;place-items:center;min-height:260px;background:#f4f5f7}
 .event-image-frame img{display:block;width:100%;height:300px;object-fit:contain}
 .event-card figcaption{padding:20px 21px 22px}
@@ -100,7 +102,7 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .media-events-youtube-link:hover i,.media-events-youtube-link:focus-visible i{color:#fff}
 .ministries-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1120px!important}
 .ministry-card{height:100%;scroll-margin-top:110px;transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
-.ministry-card:hover,.ministry-card:focus-within{transform:translateY(-5px);border-color:#d6bb61;background:linear-gradient(145deg,#fff,#fffdf5);box-shadow:0 18px 38px rgba(27,36,56,.12)}
+.ministry-card:hover,.ministry-card:focus-within,.ministry-card:active{transform:translateY(-5px);border-color:#d6bb61;background:linear-gradient(145deg,#fff,#fffdf5);box-shadow:0 18px 38px rgba(27,36,56,.12)}
 .ministry-card h2{font-size:22px;letter-spacing:-.4px}
 .ministry-motto{margin:12px 0 0!important;color:#987516!important;font-weight:700}
 .ministry-leadership-group{margin-top:20px;padding-top:15px;border-top:1px solid #eef0f4}
@@ -183,7 +185,7 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .contact-details h2,.contact-form-card h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;font-weight:750;color:#20283d;margin:10px 0 12px}
 .contact-intro{color:#5f6b7e;font-size:14px;line-height:1.8;margin-bottom:27px}
 .contact-detail-card{display:flex;align-items:center;gap:15px;padding:16px 15px;margin:11px 0;border:1px solid #eef0f4;border-radius:13px;background:#fff;color:#20283d;transition:.2s}
-.contact-detail-card:hover{border-color:#e4d7a9;box-shadow:0 9px 24px rgba(27,36,56,.06);transform:translateY(-1px);color:#20283d}
+.contact-detail-card:hover,.contact-detail-card:focus-visible,.contact-detail-card:active{border-color:#e4d7a9;box-shadow:0 9px 24px rgba(27,36,56,.06);transform:translateY(-2px);color:#20283d}
 .contact-detail-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:#fbf6e6;color:#bd941d;font-size:19px}
 .contact-detail-card small{display:block;font-size:9px;letter-spacing:1.5px;font-weight:800;color:#9299a6;margin-bottom:4px}
 .contact-detail-card strong{display:block;font-size:14px;line-height:1.55;font-weight:650}
@@ -268,7 +270,7 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .national-leader-card{width:min(100%,360px);padding:24px 20px}
 .national-leader-card:not(:first-child):before{content:"";position:absolute;top:-27px;left:50%;height:26px;border-left:2px solid #dfe2e8}
 .leader-rank{display:inline-block;margin-bottom:16px;padding:6px 12px;border-radius:20px;background:#fbf6e6;color:#987516;font-size:10px;font-weight:800;letter-spacing:1.2px}
-.leader-card:hover,.leader-card:focus-within{transform:translateY(-3px);box-shadow:0 18px 44px rgba(27,36,56,.12)}
+.leader-card:hover,.leader-card:focus-within,.leader-card:active{transform:translateY(-3px);box-shadow:0 18px 44px rgba(27,36,56,.12)}
 .church-structure-chart{max-width:1080px;margin:0 auto;text-align:center}
 .structure-node{position:relative;z-index:1;min-height:96px;padding:20px 16px;border:1px solid #eceef2;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(27,36,56,.06);transition:transform .2s,border-color .2s,box-shadow .2s}
 .structure-node:hover{transform:translateY(-3px);border-color:#d6bb61;box-shadow:0 16px 34px rgba(27,36,56,.11)}
@@ -312,9 +314,46 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .navbar-nav .nav-link:hover,.navbar-nav .nav-link:focus-visible,.navbar-nav .dropdown-item:hover,.navbar-nav .dropdown-item:focus-visible{background:transparent;color:#e6bd35!important}
 @media(min-width:992px){.navbar-nav .contact-link:hover,.navbar-nav .contact-link:focus-visible,.navbar-nav .contact-link:active{color:#fff!important}}
 
+main :is(.hero-description,.mission-heading p,.mission-goal-card p,.seminar-definition,.seminar-card p,.event-card p,.ministry-card p,.ministry-leader-list li,.schedule-page-cta p,.schedule-card p,.about-heading p,.about-panel p,.history-community-heading p,.history-community-card p,.testimonial-bubble p,.leadership-heading p,.leadership-section-heading p,.leader-card p,.leadership-note,.contact-intro,.contact-detail-card strong){font-size:max(15px,.94em)}
+main .form-row :is(input:not([type=hidden]),textarea,select){font-size:16px}
+.site-footer p{font-size:14px}
+.about-external-link,.whatsapp-contact-link,.about-home-link{font-size:14px}
+.page-previous-navigation{display:flex;justify-content:center;max-width:1120px;margin:32px auto 0;padding:0 20px}
+.page-previous-button{cursor:pointer}
+.history-timeline{display:grid;gap:14px;margin:26px 0 34px;padding-left:22px;border-left:2px solid #e8dfc1}
+.history-timeline-item{position:relative;padding:17px 19px;border:1px solid #eceef2;border-radius:13px;background:#fff;box-shadow:0 8px 22px rgba(27,36,56,.045)}
+.history-timeline-item:before{position:absolute;top:23px;left:-29px;width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:#c99d18;box-shadow:0 0 0 1px #e8dfc1;content:""}
+.history-year{display:inline-block;margin-bottom:7px;color:#987516;font-size:13px;font-weight:800;letter-spacing:.3px}
+.history-timeline-item h3,.fpct-history-leadership>h3{margin:0 0 8px;color:#20283d;font-size:19px;font-weight:750}
+.history-timeline-item p,.fpct-history-leadership>p{margin:0;color:#566175;line-height:1.75}
+.fpct-history-leadership{margin-top:34px;padding-top:26px;border-top:1px solid #eceef2}
+.fpct-history-leadership>p{margin-bottom:18px}
+.history-leader-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0 0 18px;padding:0}
+.history-leader-list li{display:flex;flex-direction:column;gap:5px;padding:15px 17px;border-left:3px solid #c99d18;border-radius:8px;background:#fafbfc}
+.history-leader-list li span{color:#987516;font-size:13px;font-weight:800}
+.history-leader-list li strong{color:#20283d;font-size:16px;font-weight:750}
+.history-leadership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.history-leader-card{width:auto;min-height:110px;padding:20px}
+.history-leader-card:before{display:none}
+.history-leader-card h4{margin:0 0 7px;color:#20283d;font-size:17px;font-weight:750}
+.history-leader-card p{margin:0;color:#667184}
+.contact-detail-card:focus-visible{outline:3px solid rgba(39,133,91,.28);outline-offset:3px}
+@media(max-width:575px){
+  .brand-title{font-size:10px;line-height:1.28}
+  .hero-content h1{font-size:clamp(30px,9vw,44px);letter-spacing:-1.5px}
+  .hero-subtitle{font-size:clamp(16px,4.7vw,20px);line-height:1.45}
+  .hero-description{font-size:15px;line-height:1.65}
+  .history-leader-list{grid-template-columns:1fr}
+  .history-leadership-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .seminar-card,.event-card,.ministry-card,.leader-card,.contact-detail-card{transition:none}
+  .seminar-card:hover,.seminar-card:focus-within,.seminar-card:active,.event-card:hover,.event-card:focus-within,.event-card:active,.ministry-card:hover,.ministry-card:focus-within,.ministry-card:active,.leader-card:hover,.leader-card:focus-within,.leader-card:active,.contact-detail-card:hover,.contact-detail-card:focus-visible,.contact-detail-card:active{transform:none}
+}
+
 .chatbot{position:fixed;left:22px;bottom:22px;z-index:1200;font-family:Inter,Arial,sans-serif}
 .hero-section>.chatbot{position:absolute;left:22px;bottom:22px;z-index:3}
-.chatbot-toggle{display:inline-flex;align-items:center;gap:9px;min-height:56px;padding:0 17px;border:0;border-radius:30px;background:linear-gradient(135deg,#2c8a47,#2785a6);color:#fff;box-shadow:0 12px 30px rgba(31,105,73,.32);cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.chatbot-toggle{display:inline-flex;align-items:center;gap:9px;min-height:56px;padding:0 17px;border:0;border-radius:30px;background:linear-gradient(135deg,#2c8a47,#2785a6);color:#fff;box-shadow:0 12px 30px rgba(31,105,73,.32);cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
 .chatbot-toggle-label{line-height:1.2}
 .chatbot-toggle i{position:relative;z-index:1;display:block;flex:0 0 24px;width:24px;height:24px;line-height:24px;text-align:center;font-size:22px}
 .chatbot-toggle:hover,.chatbot-toggle:focus-visible{transform:translateY(-3px);background:linear-gradient(135deg,#2785a6,#2c8a47);box-shadow:0 16px 36px rgba(31,105,73,.38)}
@@ -326,7 +365,7 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .chatbot-identity{display:flex;align-items:center;gap:11px}
 .chatbot-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2c8a47,#2785a6);color:#fff;font-size:18px}
 .chatbot-header strong{display:block;font-size:14px}
-.chatbot-header span{display:block;margin-top:3px;color:#697386;font-size:11px}
+.chatbot-header span{display:block;margin-top:3px;color:#697386;font-size:12px}
 .chatbot-header span i{font-size:7px;margin-right:4px;color:#5ed17d}
 .chatbot-close{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#697386;cursor:pointer}
 .chatbot-close:hover,.chatbot-close:focus-visible{background:#f1f3f5;color:#20283d}
@@ -337,17 +376,17 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .chatbot-welcome-message>strong{margin-bottom:18px;color:#20283d}
 .chatbot-welcome-message>span{margin-bottom:12px}
 .chatbot-welcome-examples{display:grid;gap:12px;margin-top:7px;padding-top:12px;border-top:1px solid rgba(126,108,178,.18)}
-.chatbot-welcome-example{display:flex;align-items:flex-start;gap:9px;color:#697386;font-size:11px;line-height:1.5}
+.chatbot-welcome-example{display:flex;align-items:flex-start;gap:9px;color:#697386;font-size:12px;line-height:1.5}
 .chatbot-welcome-example>i{flex:0 0 16px;margin-top:2px;color:#2785a6;font-size:15px}
-.chatbot-welcome-example strong{display:block;margin:0 0 2px;color:#303643;font-size:11px}
+.chatbot-welcome-example strong{display:block;margin:0 0 2px;color:#303643;font-size:12px}
 .chatbot-welcome-example span{display:block}
-.chatbot-message{max-width:84%;margin-bottom:10px;padding:11px 14px;border-radius:18px;font-size:13px;line-height:1.6;word-wrap:anywhere}
+.chatbot-message{max-width:84%;margin-bottom:10px;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.7;white-space:pre-line;word-wrap:anywhere}
 .chatbot-message.bot{margin-right:auto;border-bottom-left-radius:5px;background:rgba(255,255,255,.9);color:#303643;box-shadow:0 3px 12px rgba(47,54,67,.06)}
 .chatbot-message.user{margin-left:auto;border-bottom-right-radius:5px;background:#2785a6;color:#fff}
 .chatbot-typing{color:#7b8494;font-style:italic}
 .chatbot-form{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin:0 12px 13px;padding:8px;border:1px solid rgba(134,75,255,.18);border-radius:25px;background:linear-gradient(110deg,rgba(248,214,58,.19),rgba(255,77,125,.14),rgba(134,75,255,.14),rgba(40,182,226,.16),rgba(53,208,127,.18));box-shadow:0 2px 8px rgba(27,36,56,.05)}
 .chatbot-form:focus-within{border-color:#864bff;box-shadow:0 0 0 3px rgba(134,75,255,.12)}
-.chatbot-form input[type="text"]{min-width:0;flex:1;height:40px;border:0;border-radius:21px;padding:0 12px;background:linear-gradient(110deg,#fff9dc,#fff0f5 34%,#f2edff 66%,#e8f8ff);color:#20283d;outline:none}
+.chatbot-form input[type="text"]{min-width:0;flex:1;height:40px;border:0;border-radius:21px;padding:0 12px;background:linear-gradient(110deg,#fff9dc,#fff0f5 34%,#f2edff 66%,#e8f8ff);color:#20283d;font-size:15px;outline:none}
 .chatbot-form input[type="text"]::placeholder{color:#697386;opacity:1}
 .chatbot-form button{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:50%;background:#2785a6;color:#fff;cursor:pointer}
 .chatbot-form button:hover,.chatbot-form button:focus-visible{background:#2c8a47}

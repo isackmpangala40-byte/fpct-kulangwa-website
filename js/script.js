@@ -8,10 +8,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("currentYear");
   if (year) year.textContent = new Date().getFullYear();
 
+  const pageName = location.pathname.split("/").pop();
+  const mainContent = document.querySelector("main");
+  const hasVisibleHistoryButton = [...document.querySelectorAll("[data-history-back]")]
+    .some((button) => !button.closest("[hidden]"));
+  if (mainContent && pageName && !["index.html", "inde.html"].includes(pageName) && !hasVisibleHistoryButton) {
+    const navigation = document.createElement("nav");
+    navigation.className = "page-previous-navigation";
+    navigation.setAttribute("aria-label", "Ukurasa uliotangulia");
+    const button = document.createElement("button");
+    button.className = "about-home-link page-previous-button";
+    button.type = "button";
+    button.dataset.historyBack = "";
+    button.innerHTML = '<i class="bi bi-arrow-left" aria-hidden="true"></i> Rudi ukurasa uliotangulia';
+    navigation.appendChild(button);
+    mainContent.appendChild(navigation);
+  }
+
   document.querySelectorAll("[data-history-back]").forEach((button) => {
     button.addEventListener("click", () => {
-      if (window.history.length > 1) window.history.back();
-      else window.location.href = "index.html";
+      const cameFromThisSite = document.referrer && new URL(document.referrer).origin === location.origin;
+      if (cameFromThisSite) window.history.back();
+      else window.location.href = button.dataset.historyBackFallback || "index.html";
     });
   });
 
@@ -117,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
       </button>
       <section class="chatbot-window" id="chatbotWindow" aria-label="Chatbot ya FPCT" hidden>
-        <header class="chatbot-header"><div class="chatbot-identity"><span class="chatbot-avatar" aria-hidden="true"><i class="bi bi-chat-heart-fill"></i></span><div><strong>FPCT Kulangwa Hill Assistant</strong><span><i class="bi bi-circle-fill" aria-hidden="true"></i> Mtandaoni</span></div></div>
+        <header class="chatbot-header"><div class="chatbot-identity"><span class="chatbot-avatar" aria-hidden="true"><i class="bi bi-chat-heart-fill"></i></span><div><strong>FPCT Kulangwa Hill AI Assistant</strong><span><i class="bi bi-circle-fill" aria-hidden="true"></i> Mtandaoni</span></div></div>
           <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Funga chatbot"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </header>
         <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
@@ -128,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="chatbot-welcome">
             <span class="chatbot-welcome-avatar" aria-hidden="true">🤖</span>
-            <div class="chatbot-message bot chatbot-welcome-message"><strong>Karibu FPCT Kulangwa Hill! 🙏</strong><span>Tunafurahi kuwa nawe. 😊</span><span>Mimi ni msaidizi wako wa kanisa. Ni furaha yangu kuzungumza nawe, kukukaribisha na kukusaidia kupata unachohitaji.</span><span>Karibu, jisikie huru kuzungumza nami!</span><div class="chatbot-welcome-examples"><div class="chatbot-welcome-example"><i class="bi bi-calculator-fill" aria-hidden="true"></i><div><strong>Mfano wa hesabu</strong><span>Asilimia 25 ya 80, 12000 + 5000, au piga picha ya hesabu kwa alama ya kamera.</span></div></div><div class="chatbot-welcome-example"><i class="bi bi-question-circle-fill" aria-hidden="true"></i><div><strong>Maswali kuhusu kanisa</strong><span>Uliza kuhusu ibada, uongozi, huduma au mawasiliano.</span></div></div></div></div>
+            <div class="chatbot-message bot chatbot-welcome-message"><strong>Karibu FPCT Kulangwa Hill! 🙏</strong><span>Mimi ni AI Assistant wa FPCT Kulangwa Hill.</span><span>Kwa sasa najibu kwa taarifa zilizowekwa kwenye tovuti. Unaweza kuuliza kuhusu ibada, uongozi, huduma, semina au mawasiliano; jaribu kuandika kwa namna tofauti nikikosa kuelewa.</span><span>Ujumbe wako hautumiwi kufundisha au kuboresha chatbot.</span><div class="chatbot-welcome-examples"><div class="chatbot-welcome-example"><i class="bi bi-calculator-fill" aria-hidden="true"></i><div><strong>Mfano wa hesabu</strong><span>Asilimia 25 ya 80, 12000 + 5000, au piga picha ya hesabu kwa alama ya kamera.</span></div></div><div class="chatbot-welcome-example"><i class="bi bi-question-circle-fill" aria-hidden="true"></i><div><strong>Maswali kuhusu kanisa</strong><span>Uliza kuhusu ibada, uongozi, huduma au mawasiliano.</span></div></div></div></div>
           </div>
         </div>
         <form class="chatbot-form" id="chatbotForm">
@@ -277,17 +295,83 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
+    const normalizeBotText = (value) => value.normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const typoMatches = (left, right) => {
+      const limit = Math.max(left.length, right.length) >= 7 ? 2 : 1;
+      if (Math.abs(left.length - right.length) > limit) return false;
+      let previousRow = Array.from({ length: right.length + 1 }, (_, index) => index);
+      for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
+        const currentRow = [leftIndex];
+        let rowMinimum = leftIndex;
+        for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
+          const cost = left[leftIndex - 1] === right[rightIndex - 1] ? 0 : 1;
+          const distance = Math.min(
+            previousRow[rightIndex] + 1,
+            currentRow[rightIndex - 1] + 1,
+            previousRow[rightIndex - 1] + cost
+          );
+          currentRow.push(distance);
+          rowMinimum = Math.min(rowMinimum, distance);
+        }
+        if (rowMinimum > limit) return false;
+        previousRow = currentRow;
+      }
+      return previousRow[right.length] <= limit;
+    };
+
     const getBotReply = (message) => {
       const calculationReply = calculate(message);
       if (calculationReply) return calculationReply;
-      const text = message.toLowerCase().replace(/[^\w\u00c0-\u024f\s]/g, " ");
+      const text = normalizeBotText(message);
       const faqs = [
         ["habari, shikamoo, hujambo, jambo, hello, hi", "Shikamoo! Karibu FPCT Tanzania. Uliza ratiba, huduma, uongozi, mawasiliano au programu nyinginezo."],
-        ["ratiba ya ibada, ratiba ibada, wakati wa ibada", "Ratiba iliyowekwa kwenye tovuti: Jumatatu 10:00 AM–12:00 PM Siku ya Wamama (UWW); Jumanne 10:00 PM–12:00 PM mazoezi ya Praise Team (muda umeandikwa hivyo, thibitisha na kanisa); Jumatano 10:00 AM–12:00 PM Bible Study; Alhamisi 10:00 AM–12:00 PM mazoezi ya Praise; Ijumaa 10:00 AM–12:00 PM maombi na maombezi; Jumamosi 10:00 AM–12:00 PM mazoezi ya Praise Team; Jumapili 4:00 AM–7:00 PM Ibada Kuu. Ratiba hii imo kwenye menyu ya Idara > Ratiba ya Ibada."],
-        ["jumapili, ibada ya jumapili, ibada siku ya jumapili", "Ratiba ya tovuti inaonyesha Ibada Kuu ya Jumapili saa 4:00 AM–7:00 PM. Kwa uthibitisho wa muda, angalia Ratiba ya Ibada kwenye menyu ya Idara."],
-        ["jumatano, ibada ya jumatano", "Jumatano kuna Kujifunza Neno la Mungu (Bible Study), saa 10:00 AM–12:00 PM. Kwa ratiba nzima, fungua Ratiba ya Ibada kwenye menyu ya Idara."],
-        ["maombi, wakati wa maombi, sala", "Ratiba inaonyesha Maombi na Maombezi Ijumaa saa 10:00 AM–12:00 PM. Kwa ratiba ya wiki nzima, fungua Ratiba ya Ibada kwenye menyu ya Idara."],
-        ["mawasiliano, kuwasiliana, contact, namba, simu", "Mawasiliano yaliyochapishwa: simu +255 788 027 279 na barua pepe info@fpct.or.tz; fomu ya tovuti pia hutuma ujumbe kwa WhatsApp. Kwa chaguo za mawasiliano, fungua Contact Us kwenye navigation bar."],
+        ["ratiba ya ibada, ratiba ibada, wakati wa ibada", `Ratiba ya ibada ya wiki (kulingana na tovuti):
+• Jumatatu — Siku ya Wamama (UWW): 10:00 AM–12:00 PM.
+• Jumanne — Mazoezi ya Praise Team: 10:00 PM–12:00 PM. Muda umeandikwa hivi kwenye tovuti; tafadhali thibitisha na kanisa.
+• Jumatano — Kujifunza Neno la Mungu (Bible Study): 10:00 AM–12:00 PM.
+• Alhamisi — Mazoezi ya Praise Team: 10:00 AM–12:00 PM.
+• Ijumaa — Maombi na Maombezi: 10:00 AM–12:00 PM.
+• Jumamosi — Mazoezi ya Praise Team: 10:00 AM–12:00 PM.
+• Jumapili — Ibada Kuu: 4:00 AM–7:00 PM.
+
+Kwa maelezo zaidi, fungua Ratiba ya Ibada kwenye menyu ya Idara.`],
+        ["ratiba ya idara, ratiba za idara, muda wa idara, saa za idara", `Ratiba tofauti za mikutano ya kila idara hazijaorodheshwa kwenye tovuti.
+• Ratiba ya ibada na huduma za wiki ipo kwenye ukurasa wa Ratiba ya Ibada.
+
+Taja idara unayoihitaji (UWIMA, UWW, Wababa, au Uinjilisti na Misheni), nami nitakuonyesha taarifa zilizopo.`],
+        ["jumapili, ibada ya jumapili, ibada siku ya jumapili, ratiba ya jumapili, ratiba ya ibada jumapili, ratiba ya ibada ya jumapili", `Ibada Kuu ya Jumapili:
+• Muda ulioorodheshwa: 4:00 AM–7:00 PM.
+
+Kwa ratiba ya siku nyingine, fungua Ratiba ya Ibada kwenye menyu ya Idara.`],
+        ["jumatatu, monday, siku ya wamama, ratiba ya jumatatu, ratiba ya ibada jumatatu, ratiba ya ibada ya jumatatu, ibada ya jumatatu", `Jumatatu:
+• Siku ya Wamama (UWW).
+• Muda: 10:00 AM–12:00 PM.`],
+        ["jumanne, tuesday, ratiba ya jumanne, ratiba ya ibada jumanne, ratiba ya ibada ya jumanne, ibada ya jumanne", `Jumanne:
+• Mazoezi ya Praise Team.
+• Muda ulioorodheshwa: 10:00 PM–12:00 PM. Tafadhali thibitisha muda huu na kanisa.`],
+        ["jumatano, wednesday, ibada ya jumatano, ratiba ya jumatano, ratiba ya ibada jumatano, ratiba ya ibada ya jumatano", `Jumatano:
+• Kujifunza Neno la Mungu (Bible Study).
+• Muda: 10:00 AM–12:00 PM.`],
+        ["alhamisi, thursday, ratiba ya alhamisi, ratiba ya ibada alhamisi, ratiba ya ibada ya alhamisi, ibada ya alhamisi", `Alhamisi:
+• Mazoezi ya Praise Team.
+• Muda: 10:00 AM–12:00 PM.`],
+        ["ijumaa, friday, wakati wa maombi, sala, ratiba ya ijumaa, ratiba ya ibada ijumaa, ratiba ya ibada ya ijumaa", `Ijumaa:
+• Maombi na Maombezi.
+• Muda: 10:00 AM–12:00 PM.`],
+        ["jumamosi, saturday, ratiba ya jumamosi, ratiba ya ibada jumamosi, ratiba ya ibada ya jumamosi, ibada ya jumamosi", `Jumamosi:
+• Mazoezi ya Praise Team.
+• Muda: 10:00 AM–12:00 PM.`],
+        ["maombi, maombi ya kanisa", "Maombi na Maombezi hufanyika Ijumaa, saa 10:00 AM–12:00 PM. Kwa ratiba ya siku nyingine, fungua Ratiba ya Ibada kwenye menyu ya Idara."],
+        ["mawasiliano, kuwasiliana, contact, namba, simu", `Mawasiliano ya FPCT:
+• Simu: +255 788 027 279.
+• Barua pepe: info@fpct.or.tz.
+• Fomu ya Contact Us inaweza kutuma ujumbe kupitia WhatsApp.`],
         ["whatsapp, wa me, message", "Fomu ya Contact Us ina chaguo za WhatsApp +255 788 027 279, +255 619 019 694 na +255 753 696 419. Andika jina, namba yako na ujumbe; kisha hakiki ujumbe kwenye WhatsApp kabla ya kutuma. Fomu ipo kwenye Contact Us kwenye navigation bar."],
         ["anwani, mahali, location, kulangwa hill, kanisa lipo wapi, kanisa lenu liko wapi, wapi", "Kanisa letu lipo maeneo ya Kulangwa, mkabala na fremu kumi za maduka zilizo pembezoni mwa barabara. Kwa maelekezo zaidi, fungua ukurasa wa Contact Us."],
         ["kuhama, address, eneo", "Kanisa la FPCT Kulangwa Hill lipo maeneo ya Kulangwa, mkabala na fremu kumi za maduka zilizo pembezoni mwa barabara. Kwa maelekezo zaidi, wasiliana nasi kupitia Contact Us kwenye navigation bar."],
@@ -312,7 +396,14 @@ document.addEventListener("DOMContentLoaded", () => {
         ["ambros, apudo", "Mch. Ambros O. Apudo ameorodheshwa kama Afisa Utumishi wa FPCT. Tazama Leadership > National Leadership."],
         ["utawala, church administration", "Tovuti inaorodhesha Mch. Yohana Thomas Mpangala katika Church Administration; inasema majina na nafasi nyingine zitaongezwa zikithibitishwa. Tazama Leadership > Church Administration."],
         ["structure, muundo, chart ya uongozi", "Muundo wa uongozi wa FPCT Kulangwa Hill unaanzia uongozi mkuu hadi idara za huduma. Chart ipo Leadership > Leadership Structure."],
-        ["idara zilizopo, idara zote, huduma zilizopo, ministries, huduma, idara", "Pongezi kwa Idara ya Uinjilisti na Misheni! FPCT ina idara za Vijana na Watoto (UWIMA), Wanawake (UWW), Wababa, Uinjilisti na Misheni, pamoja na huduma za ibada na muziki."],
+        ["idara zilizopo, idara zote, idara mbalimbali, huduma zilizopo, ministries, huduma, idara", `Idara za kanisa:
+• Vijana na Watoto (UWIMA).
+• Wanawake (UWW).
+• Wababa.
+• Uinjilisti na Misheni.
+• Sifa na Muziki.
+
+Ungependa maelezo ya idara gani?`],
         ["uinjilisti, mission, misheni, evangelism, idara ya uinjilisti, idara ya misheni", "Pongezi kwa Idara ya Uinjilisti na Misheni! Idara hii inahamasisha kueneza Injili, mipango ya outreach na kufikisha ujumbe wa Yesu Kristo katika maeneo ya mbali."],
         ["vijana, youth", "Idara ya UWIMA huwasaidia vijana kukua katika imani, kujifunza na kushiriki huduma. Mwenyekiti kiongozi aliyeorodheshwa ni Mt. Justin Kibiki. Kwa viongozi zaidi, tembelea Ministries > Youth & Children."],
         ["watoto, children", "Watoto wanapata nafasi ya kukua katika imani, kujifunza na kushiriki huduma; walimu walioorodheshwa ni Mt. Esther Eliudy na Mt. Isack Thomas Mpangala. Maelezo zaidi yapo Ministries > Youth & Children."],
@@ -321,7 +412,15 @@ document.addEventListener("DOMContentLoaded", () => {
         ["akina mama, mama", "UWW inaunganisha wamama kwa huduma, ushirikiano na kujengana; kaulimbiu yake ni “Wamama ni jeshi kubwa.” Taarifa zaidi zipo Ministries > Women Ministry."],
         ["wababa, fathers, men ministry", "Idara ya Wababa inaunganisha wanaume kwa huduma na uongozi katika familia na kanisa. Viongozi na maelezo zaidi yapo Ministries > Fathers Ministry."],
         ["wanaume, men", "Wanaume wanaweza kushiriki katika Idara ya Wababa na huduma za kanisa."],
-        ["seminar, semina", "Tovuti ina mada za semina kwa vijana; wanawake na akina mama; wanaume na akina baba; viongozi; matumizi ya fedha; na uchumi pamoja na TEHAMA. Maelezo yako kwenye Semina kwenye navigation bar."],
+        ["seminar, semina", `Mada za semina zilizoorodheshwa:
+• Vijana.
+• Wanawake na akina mama.
+• Wanaume na akina baba.
+• Viongozi.
+• Matumizi ya fedha.
+• Uchumi na TEHAMA.
+
+Chagua mada moja ili nipate kukupa maelezo yake. Orodha ipo kwenye ukurasa wa Semina.`],
         ["semina ya vijana", "Mada za semina ya vijana ni imani, uongozi, maamuzi bora, vipaji na maandalizi ya maisha yenye kusudi. Maelezo zaidi yapo Semina kwenye navigation bar."],
         ["semina ya wanawake", "Semina ya wanawake na akina mama inahusu kujengana kiroho, malezi, ustawi wa familia, uongozi na ushiriki wa jamii. Maelezo zaidi yapo Semina."],
         ["semina ya wanaume", "Semina ya wanaume na akina baba inahusu uwajibikaji, malezi, mahusiano bora na huduma kwa familia. Maelezo zaidi yapo Semina."],
@@ -390,8 +489,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ["greetings, thanks, thank you", "Karibu sana. Mungu akubariki na usisite kuuliza swali lingine."],
         ["asante, shukran, karibu", "Karibu sana! Mimi ni tayari kukusaidia kuhusu maelezo ya FPCT."],
         ["kwaheri, tutaonana, bye", "Kwaheri, Mungu akubariki. Uwe na siku njema."],
-        ["who are you, wewe ni nani", "Mimi ni FPCT Kulangwa Hill Assistant; ninajibu maswali yanayohusu tovuti na huduma za kanisa."],
-        ["mtu, bot, chatbot", "Mimi ni FPCT Kulangwa Hill Assistant. Nitajibu kwa taarifa zilizopo kwenye tovuti, na nikipungukiwa na taarifa rasmi nitakuambia wazi kisha nikuelekeze sehemu ya kupata maelezo zaidi."],
+        ["who are you, wewe ni nani", "Mimi ni AI Assistant wa FPCT Kulangwa Hill; ninajibu maswali kwa kutumia taarifa zilizowekwa kwenye tovuti."],
+        ["mtu, bot, chatbot", "Mimi ni AI Assistant wa FPCT Kulangwa Hill. Nitajibu kwa taarifa zilizopo kwenye tovuti, na nikipungukiwa na taarifa rasmi nitakuambia wazi kisha nikuelekeze sehemu ya kupata maelezo zaidi."],
         ["maswali 100, 100 maswali, orodha maswali", "Maswali yanayotumika ni zaidi ya 100: ibada, uongozi, huduma, semina, mawasiliano, uanachama na matukio."],
         ["uliza swali, support ticket", "Andika swali lako kwa Kiswahili au Kiingereza; nitajitahidi kukupa jibu na kiungo."],
         ["hapana, siwezi, unknown", "Usihangaike. Andika maneno muhimu kama ratiba, huduma, uongozi, mawasiliano au mahali."],
@@ -405,23 +504,41 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const [keywords, answer] of faqs) {
         const keywordList = keywords.split(",").map((keyword) => keyword.trim());
         for (const keyword of keywordList) {
-          if (keyword.length > bestMatchLength && text.includes(keyword)) {
-            bestMatchLength = keyword.length;
+          const normalizedKeyword = normalizeBotText(keyword);
+          if (normalizedKeyword.length > bestMatchLength && text.includes(normalizedKeyword)) {
+            bestMatchLength = normalizedKeyword.length;
             bestAnswer = answer;
+          }
+        }
+      }
+      if (!bestAnswer) {
+        const queryTokens = text.split(" ").filter((token) => token.length >= 4);
+        let bestTypoScore = 0;
+        for (const [keywords, answer] of faqs) {
+          for (const keyword of keywords.split(",").map((item) => normalizeBotText(item.trim()))) {
+            const keywordTokens = keyword.split(" ").filter((token) => token.length >= 4);
+            if (!keywordTokens.length) continue;
+            const matchedTokens = keywordTokens.filter((keywordToken) =>
+              queryTokens.some((queryToken) => typoMatches(queryToken, keywordToken))
+            ).length;
+            const score = matchedTokens / keywordTokens.length;
+            const requiredMatches = Math.min(2, keywordTokens.length);
+            if (matchedTokens >= requiredMatches && score >= 0.6 && score > bestTypoScore) {
+              bestTypoScore = score;
+              bestAnswer = answer;
+            }
           }
         }
       }
       if (bestAnswer) {
         const answerText = bestAnswer.charAt(0).toLowerCase() + bestAnswer.slice(1);
-        if (/\b(?:haija\w*|hazi\w*|hakuna|haina|haipo|hazipo|hayapo|sina)\b/i.test(bestAnswer)) {
+        const isYesNoQuestion = /^(?:je|is|are|can|do|does|has|have)\b/.test(text);
+        if (isYesNoQuestion && /\b(?:haija\w*|hazi\w*|hakuna|haina|haipo|hazipo|hayapo|sina)\b/i.test(bestAnswer)) {
           return `Hapana, ${answerText}`;
         }
-        if (/^(?:Shikamoo|Karibu sana|Pongezi kwa|Kwaheri|Pole kwa|Samahani|Mimi ni)/i.test(bestAnswer)) {
-          return bestAnswer;
-        }
-        return `Ndiyo, ${bestAnswer}`;
+        return bestAnswer;
       }
-      return "Samahani, sina taarifa kamili kuhusu hilo kwa sasa. 😊 Tafadhali wasiliana nasi kupitia ukurasa wa Contact Us, tutafurahi kukusaidia.";
+      return "Samahani, sijalielewa swali hilo. Jaribu maneno kama ratiba, ibada, uongozi, huduma, semina au mawasiliano. Ukiwa na swali maalumu, wasiliana nasi kupitia Contact Us.";
     };
 
     const addMessage = (text, sender) => {
