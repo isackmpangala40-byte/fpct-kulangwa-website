@@ -1,4 +1,4 @@
-const CACHE_NAME = "fpct-offline-v13";
+const CACHE_NAME = "fpct-offline-v14";
 const PRECACHE_URLS = [
   "index.html",
   "inde.html",
@@ -44,6 +44,9 @@ const PRECACHE_URLS = [
   "assets/images/hero-sanctuary.svg",
   "assets/images/hero-surrender.png",
   "assets/images/hero-worship.svg",
+  "assets/images/worship-background-blue.jpg",
+  "assets/images/church-worship-background.jpg",
+  "assets/images/church-stage-background.jpg",
   "assets/images/huima-children-youth-curriculum-2024.jpg",
   "assets/images/leader-placeholder.svg",
   "assets/images/national-bishop-general.jpg",

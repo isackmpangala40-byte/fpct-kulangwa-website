@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
       slides[activeIndex].classList.remove("is-active");
       activeIndex = (activeIndex + 1) % slides.length;
       slides[activeIndex].classList.add("is-active");
-    }, 8000);
+    }, 6600);
   };
   document.querySelectorAll(".hero-backgrounds, .contact-hero-backgrounds, .chatbot-backgrounds").forEach(startBackgroundCarousel);
 
