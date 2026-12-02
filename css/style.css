@@ -396,8 +396,11 @@ main .form-row :is(input:not([type=hidden]),textarea,select){font-size:16px}
 .investment-vision-heading h2{margin:8px 0;color:#20283d;font-size:clamp(22px,4vw,30px);font-weight:800}
 .investment-vision-heading p{margin:0;color:#566175;font-size:14px;line-height:1.75}
 .investment-vision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
-.investment-vision-card{padding:18px;border:1px solid #eceef2;border-radius:13px;background:rgba(255,255,255,.86)}
-.investment-vision-card-icon{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:10px;background:#f2f6f3;color:#218c55;font-size:17px}
+.investment-vision-card{padding:18px;border:1px solid #eceef2;border-radius:13px;background:rgba(255,255,255,.86);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.investment-vision-card:hover,.investment-vision-card:focus-visible,.investment-vision-card.is-selected{transform:translateY(-4px);border-color:#d6bb61;background:#fff;box-shadow:0 12px 28px rgba(27,36,56,.1)}
+.investment-vision-card:focus-visible{outline:3px solid rgba(33,140,85,.22);outline-offset:3px}
+.investment-vision-card-icon{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;border-radius:10px;background:#f2f6f3;color:#218c55;font-size:17px;transition:background .2s,color .2s}
+.investment-vision-card:hover .investment-vision-card-icon,.investment-vision-card:focus-visible .investment-vision-card-icon,.investment-vision-card.is-selected .investment-vision-card-icon{background:linear-gradient(135deg,#2c8a47,#2785a6);color:#fff}
 .investment-vision-card h3{margin:0 0 7px;color:#20283d;font-size:15px;font-weight:800;line-height:1.4}
 .investment-vision-card p{margin:0;color:#566175;font-size:13px;line-height:1.7}
 .investment-vision-footer{margin:20px 0 0;color:#218c55;font-size:13px;font-weight:750;line-height:1.65;text-align:center}

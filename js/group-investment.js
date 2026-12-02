@@ -17,6 +17,32 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedStep.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
+  const visionCards = [...document.querySelectorAll(".investment-vision-card")];
+  visionCards.forEach((card) => {
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-pressed", "false");
+
+    const selectCard = () => {
+      const isSelected = card.classList.toggle("is-selected");
+      card.setAttribute("aria-pressed", String(isSelected));
+      visionCards.forEach((otherCard) => {
+        if (otherCard !== card) {
+          otherCard.classList.remove("is-selected");
+          otherCard.setAttribute("aria-pressed", "false");
+        }
+      });
+    };
+
+    card.addEventListener("click", selectCard);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectCard();
+      }
+    });
+  });
+
   const setContributionChoice = () => showStep("contributionChoice");
 
   groupButtons.forEach((button) => {
