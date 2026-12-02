@@ -1,7 +1,8 @@
-const CACHE_NAME = "fpct-offline-v16";
+const CACHE_NAME = "fpct-offline-v20";
 const PRECACHE_URLS = [
   "index.html",
   "inde.html",
+  "vikundi.html",
   "about.html",
   "why-us.html",
   "testimonials.html",
@@ -18,6 +19,7 @@ const PRECACHE_URLS = [
   "css/style.css",
   "css/bootstrap.min.css",
   "js/script.js",
+  "js/group-investment.js",
   "js/bootstrap.bundle.min.js",
   "assets/vendor/bootstrap-icons/bootstrap-icons.css",
   "assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2",

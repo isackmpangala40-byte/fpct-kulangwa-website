@@ -1,0 +1,62 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const groupButtons = [...document.querySelectorAll("[data-group-select]")];
+  const steps = [...document.querySelectorAll(".investment-step")];
+  const groupNameNodes = [...document.querySelectorAll("[data-selected-group]")];
+  const groupNames = {
+    fpct: "FPCT Kulangwa Hill",
+    vijana: "Vijana FPCT Kulangwa Hill"
+  };
+
+  if (!groupButtons.length || !steps.length) return;
+
+  const showStep = (stepId) => {
+    const selectedStep = document.getElementById(stepId);
+    if (!selectedStep) return;
+    steps.forEach((step) => { step.hidden = step !== selectedStep; });
+    selectedStep.focus({ preventScroll: true });
+    selectedStep.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const setContributionChoice = () => showStep("contributionChoice");
+
+  groupButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedGroup = groupNames[button.dataset.groupSelect];
+      if (!selectedGroup) return;
+      groupNameNodes.forEach((node) => { node.textContent = selectedGroup; });
+      groupButtons.forEach((groupButton) => {
+        groupButton.setAttribute("aria-pressed", String(groupButton === button));
+      });
+      showStep("membershipStep");
+    });
+  });
+
+  document.querySelectorAll("[data-membership-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.membershipChoice === "yes") setContributionChoice();
+      else if (button.dataset.membershipChoice === "no") showStep("joiningGuide");
+    });
+  });
+
+  const joinedAfterGuide = document.getElementById("joinedAfterGuide");
+  if (joinedAfterGuide) joinedAfterGuide.addEventListener("click", setContributionChoice);
+
+  document.querySelectorAll("[data-contribution-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.contributionChoice === "yes") showStep("contributionGuide");
+      else if (button.dataset.contributionChoice === "no") showStep("thankYou");
+    });
+  });
+
+  document.querySelectorAll("[data-flow-restart]").forEach((button) => {
+    button.addEventListener("click", () => {
+      groupButtons.forEach((groupButton) => groupButton.setAttribute("aria-pressed", "false"));
+      steps.forEach((step) => { step.hidden = true; });
+      const groupsHeading = document.getElementById("investment-groups-heading");
+      if (groupsHeading) {
+        groupsHeading.focus({ preventScroll: true });
+        groupsHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+});
