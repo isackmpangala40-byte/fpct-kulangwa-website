@@ -1,4 +1,4 @@
-const CACHE_NAME = "fpct-offline-v20";
+const CACHE_NAME = "fpct-offline-v21";
 const PRECACHE_URLS = [
   "index.html",
   "inde.html",
@@ -100,6 +100,23 @@ self.addEventListener("fetch", (event) => {
         if (cachedPage) return cachedPage;
         const homePage = await cache.match(new URL("index.html", self.registration.scope));
         return homePage || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (/\.(css|js)$/.test(requestUrl.pathname)) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch {
+        const cache = await caches.open(CACHE_NAME);
+        return cache.match(request) || Response.error();
       }
     })());
     return;

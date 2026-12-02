@@ -17,7 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedStep.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
-  const visionCards = [...document.querySelectorAll(".investment-vision-card")];
+  const visionCards = [...document.querySelectorAll("[data-vision-card], .investment-vision-card")];
+  const visionSelection = document.getElementById("investmentVisionSelection");
   visionCards.forEach((card) => {
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
@@ -32,6 +33,12 @@ document.addEventListener("DOMContentLoaded", () => {
           otherCard.setAttribute("aria-pressed", "false");
         }
       });
+      if (visionSelection) {
+        const title = card.querySelector("h3");
+        visionSelection.textContent = isSelected
+          ? `Umechagua: ${title ? title.textContent : "Maono ya uwekezaji"}`
+          : "Bofya card kuona uteuzi wake.";
+      }
     };
 
     card.addEventListener("click", selectCard);
