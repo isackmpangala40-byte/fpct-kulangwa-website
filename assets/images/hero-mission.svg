@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17243D"/>
+      <stop offset=".48" stop-color="#75526B"/>
+      <stop offset=".76" stop-color="#E88B61"/>
+      <stop offset="1" stop-color="#F5C47B"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="350" x2="1080" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1728" stop-opacity=".85"/>
+      <stop offset=".7" stop-color="#0B1728" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#0B1728" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="globe" x1="1090" y1="100" x2="1390" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8DE0E5"/>
+      <stop offset="1" stop-color="#286B91"/>
+    </linearGradient>
+    <linearGradient id="land" x1="1120" y1="170" x2="1350" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5DB9A"/>
+      <stop offset="1" stop-color="#D2AA61"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="800" y1="400" x2="800" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#596A52"/>
+      <stop offset="1" stop-color="#172B31"/>
+    </linearGradient>
+    <radialGradient id="sun-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 185 -230 0 390 360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7A3" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#FFD180" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="globe-clip">
+      <circle cx="1230" cy="290" r="162"/>
+    </clipPath>
+    <style>
+      .globe-spin,.plane-orbit{transform-box:view-box;transform-origin:1230px 290px}
+      .globe-spin{animation:globe-turn 48s linear infinite}
+      .plane-orbit{animation:plane-flight 38s linear infinite}
+      @keyframes globe-turn{to{transform:rotate(360deg)}}
+      @keyframes plane-flight{to{transform:rotate(360deg)}}
+      @media(prefers-reduced-motion:reduce){.globe-spin,.plane-orbit{animation:none}}
+    </style>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v700H0z"/>
+  <path fill="url(#sun-glow)" d="M160 175h460v370H160z"/>
+  <circle cx="390" cy="360" r="47" fill="#FFE5A0"/>
+  <path fill="#F6C889" fill-opacity=".26" d="M0 352c132-55 235-58 342-19 82 30 157 28 244-4 104-38 184-28 293 17v117H0V352Z"/>
+  <path fill="#28364A" fill-opacity=".55" d="M0 461c143-83 274-94 414-41 94 35 174 36 274-2 135-52 263-42 412 32v119H0V461Z"/>
+  <path fill="#233A3C" fill-opacity=".8" d="M0 523c158-69 299-64 425-11 110 46 230 47 350 0 170-67 331-65 515 8v180H0V523Z"/>
+  <path fill="url(#hill)" d="M0 616c189-68 332-137 492-158 151-20 247 22 363 49 150 35 279-10 437-72 111-43 209-45 308-18v283H0V616Z"/>
+  <path fill="#172A2D" fill-opacity=".82" d="M0 660c216-80 373-79 552-27 188 54 365 39 548-6 202-50 348-50 500-6v79H0v-40Z"/>
+  <g opacity=".9">
+    <path d="M810 475V208" stroke="#F0CF82" stroke-opacity=".62" stroke-width="34" stroke-linecap="round"/>
+    <path d="M734 286h153" stroke="#F0CF82" stroke-opacity=".62" stroke-width="33" stroke-linecap="round"/>
+    <path d="M810 475V208" stroke="#382A27" stroke-width="22" stroke-linecap="round"/>
+    <path d="M734 286h153" stroke="#382A27" stroke-width="21" stroke-linecap="round"/>
+    <path d="M810 475V211" stroke="#80604A" stroke-opacity=".35" stroke-width="4"/>
+  </g>
+  <circle cx="1230" cy="290" r="184" fill="#B5ECF0" fill-opacity=".13"/>
+  <circle cx="1230" cy="290" r="162" fill="url(#globe)" stroke="#E8F7F1" stroke-opacity=".9" stroke-width="5"/>
+  <g clip-path="url(#globe-clip)">
+    <g class="globe-spin">
+    <path d="M1080 190c34-25 64-29 86-17l17 21-7 25-24 13-7 28-28 4-20-20-23 5-18-20 24-39Zm146 21 22-18 29 8 8 18 31 8 12 23-20 17-28-9-17 16-29-8-14-23 6-20Zm-89 70 27-27 30 6 13 24-10 27 19 24-5 38-20 38-20 37-18-11-8-44-24-28 4-35-20-24 12-25Zm86 56 24-16 29 8 18 24-11 19-28 2-17-15-21 1-13-15 19-8Zm70-83 27-8 22 16 1 27-22 8-20-14-15 2-11-13 18-18Z" fill="url(#land)" fill-opacity=".94"/>
+    </g>
+    <ellipse cx="1230" cy="290" rx="76" ry="162" stroke="#EAF8F7" stroke-opacity=".5" stroke-width="3"/>
+    <path d="M1068 290h324M1081 231c87 37 211 37 298 0M1081 349c87-37 211-37 298 0" stroke="#EAF8F7" stroke-opacity=".42" stroke-width="3"/>
+  </g>
+  <path d="M1060 250c20-80 88-132 170-132 91 0 166 62 181 146" stroke="#FFE7A3" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <path d="m1405 239 14 29 21-24" stroke="#FFE7A3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="plane-orbit">
+    <g transform="translate(1215 220) rotate(18)">
+      <path d="m0 16 27-8 37-28 8 2-19 31 40-6 8 5-51 17-18 30-7-2 7-28-28 2-9-5Z" fill="#FFF8E9" stroke="#17334A" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <rect width="1600" height="700" fill="url(#shade)"/>
+</svg>

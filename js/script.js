@@ -8,86 +8,111 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("currentYear");
   if (year) year.textContent = new Date().getFullYear();
 
-  const copyright = document.querySelector(".site-footer .copyright");
-  if (copyright) {
-    const copyrightText = document.createElement("span");
-    copyrightText.className = "copyright-text";
-    while (copyright.firstChild) copyrightText.appendChild(copyright.firstChild);
+  const focusModeThemes = ["blue", "black", "yellow-white"];
+  const focusModeControls = document.createElement("div");
+  focusModeControls.className = "focus-mode-controls";
+  const focusModeToggle = document.createElement("button");
+  focusModeToggle.className = "focus-mode-toggle";
+  focusModeToggle.type = "button";
+  focusModeToggle.setAttribute("aria-pressed", "false");
+  focusModeToggle.setAttribute("aria-label", "Washa Focus Mode");
+  focusModeToggle.title = "Washa au zima Focus Mode";
+  focusModeToggle.innerHTML = '<i class="bi bi-eye" aria-hidden="true"></i> Focus Mode';
 
-    const focusModeControls = document.createElement("span");
-    focusModeControls.className = "focus-mode-controls";
-    const focusModeToggle = document.createElement("button");
-    focusModeToggle.className = "focus-mode-toggle";
-    focusModeToggle.type = "button";
-    focusModeToggle.setAttribute("aria-controls", "focusModePalette");
-    focusModeToggle.setAttribute("aria-expanded", "false");
-    focusModeToggle.setAttribute("aria-label", "Chagua rangi ya Focus Mode");
-    focusModeToggle.innerHTML = '<i class="bi bi-eye" aria-hidden="true"></i> Focus Mode';
+  const focusModePaletteToggle = document.createElement("button");
+  focusModePaletteToggle.className = "focus-mode-palette-toggle";
+  focusModePaletteToggle.type = "button";
+  focusModePaletteToggle.setAttribute("aria-controls", "focusModePalette");
+  focusModePaletteToggle.setAttribute("aria-expanded", "false");
+  focusModePaletteToggle.setAttribute("aria-label", "Chagua rangi ya Focus Mode");
+  focusModePaletteToggle.innerHTML = '<i class="bi bi-palette" aria-hidden="true"></i>';
 
-    const focusModePalette = document.createElement("span");
-    focusModePalette.className = "focus-mode-palette";
-    focusModePalette.id = "focusModePalette";
-    focusModePalette.setAttribute("role", "group");
-    focusModePalette.setAttribute("aria-label", "Chagua rangi ya Focus Mode");
-    focusModePalette.hidden = true;
-    focusModePalette.innerHTML = `
-      <span class="focus-mode-palette-title">Chagua mandhari</span>
-      <button class="focus-mode-option" type="button" data-focus-theme="blue" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-blue" aria-hidden="true"></span>Bluu iliyokolea</button>
-      <button class="focus-mode-option" type="button" data-focus-theme="black" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-black" aria-hidden="true"></span>Nyeusi</button>
-      <button class="focus-mode-option" type="button" data-focus-theme="yellow-white" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-yellow-white" aria-hidden="true"></span>Njano na nyeupe</button>
-      <button class="focus-mode-option focus-mode-option-off" type="button" data-focus-theme="off">Zima Focus Mode</button>`;
-    focusModeControls.append(focusModeToggle, focusModePalette);
-    copyright.append(focusModeControls, copyrightText);
+  const focusModePalette = document.createElement("div");
+  focusModePalette.className = "focus-mode-palette";
+  focusModePalette.id = "focusModePalette";
+  focusModePalette.setAttribute("role", "group");
+  focusModePalette.setAttribute("aria-label", "Chagua rangi ya Focus Mode");
+  focusModePalette.hidden = true;
+  focusModePalette.innerHTML = `
+    <span class="focus-mode-palette-title">Chagua rangi ya maandishi</span>
+    <button class="focus-mode-option" type="button" data-focus-theme="blue" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-blue" aria-hidden="true"></span>Navy na maandishi meupe</button>
+    <button class="focus-mode-option" type="button" data-focus-theme="black" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-black" aria-hidden="true"></span>Nyeusi na maandishi meupe</button>
+    <button class="focus-mode-option" type="button" data-focus-theme="yellow-white" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-yellow-white" aria-hidden="true"></span>Nyeupe-joto na maandishi meusi</button>`;
+  focusModeControls.append(focusModeToggle, focusModePaletteToggle, focusModePalette);
+  document.body.appendChild(focusModeControls);
 
-    const setPaletteOpen = (open) => {
-      focusModePalette.hidden = !open;
-      focusModeToggle.setAttribute("aria-expanded", String(open));
-    };
-
-    const setFocusTheme = (theme, persist = false) => {
-      const themes = ["blue", "black", "yellow-white"];
-      document.body.classList.remove("focus-mode", ...themes.map((name) => `focus-mode-${name}`));
-      if (themes.includes(theme)) document.body.classList.add("focus-mode", `focus-mode-${theme}`);
-      focusModePalette.querySelectorAll("[data-focus-theme]").forEach((option) => {
-        option.setAttribute("aria-pressed", String(option.dataset.focusTheme === theme));
-      });
-      if (persist) {
-        try {
-          window.localStorage.setItem("fpct-focus-mode", theme);
-        } catch (error) {
-          console.error("Focus Mode preference could not be saved:", error);
-        }
-      }
-    };
-
-    let focusTheme = "off";
-    try {
-      const savedTheme = window.localStorage.getItem("fpct-focus-mode");
-      if (["blue", "black", "yellow-white", "off"].includes(savedTheme)) focusTheme = savedTheme;
-      else if (savedTheme === "enabled") focusTheme = "blue";
-      else if (savedTheme !== null && savedTheme !== "disabled") console.error("Invalid Focus Mode preference:", savedTheme);
-    } catch (error) {
-      console.error("Focus Mode preference could not be loaded:", error);
-    }
-    setFocusTheme(focusTheme);
-    focusModeToggle.addEventListener("click", () => setPaletteOpen(focusModePalette.hidden));
-    focusModePalette.addEventListener("click", (event) => {
-      const option = event.target.closest("[data-focus-theme]");
-      if (!option) return;
-      setFocusTheme(option.dataset.focusTheme, true);
-      setPaletteOpen(false);
-      focusModeToggle.focus();
-    });
-    document.addEventListener("click", (event) => {
-      if (!focusModeControls.contains(event.target)) setPaletteOpen(false);
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !focusModePalette.hidden) {
-        setPaletteOpen(false);
-        focusModeToggle.focus();
-      }
-    });
+  let focusModeTheme = "blue";
+  let focusModeEnabled = false;
+  try {
+    const savedTheme = window.localStorage.getItem("fpct-focus-mode-theme")
+      || window.localStorage.getItem("fpct-focus-mode");
+    if (focusModeThemes.includes(savedTheme)) focusModeTheme = savedTheme;
+    const savedEnabled = window.localStorage.getItem("fpct-focus-mode-enabled");
+    focusModeEnabled = savedEnabled === null
+      ? focusModeThemes.includes(savedTheme) || savedTheme === "enabled"
+      : savedEnabled === "true";
+  } catch (error) {
+    console.error("Focus Mode preference could not be loaded:", error);
   }
+
+  const setFocusModeTheme = (theme, persist = false) => {
+    if (!focusModeThemes.includes(theme)) return;
+    focusModeTheme = theme;
+    document.body.classList.remove(...focusModeThemes.map((name) => `focus-mode-${name}`));
+    document.body.classList.add(`focus-mode-${focusModeTheme}`);
+    focusModePalette.querySelectorAll("[data-focus-theme]").forEach((option) => {
+      option.setAttribute("aria-pressed", String(option.dataset.focusTheme === focusModeTheme));
+    });
+    if (persist) {
+      try {
+        window.localStorage.setItem("fpct-focus-mode-theme", focusModeTheme);
+      } catch (error) {
+        console.error("Focus Mode color could not be saved:", error);
+      }
+    }
+  };
+
+  const setFocusModeEnabled = (enabled, persist = false) => {
+    focusModeEnabled = enabled;
+    document.body.classList.toggle("focus-mode", focusModeEnabled);
+    focusModeToggle.setAttribute("aria-pressed", String(focusModeEnabled));
+    focusModeToggle.setAttribute("aria-label", focusModeEnabled ? "Zima Focus Mode" : "Washa Focus Mode");
+    focusModePaletteToggle.hidden = !focusModeEnabled;
+    if (persist) {
+      try {
+        window.localStorage.setItem("fpct-focus-mode-enabled", String(focusModeEnabled));
+      } catch (error) {
+        console.error("Focus Mode setting could not be saved:", error);
+      }
+    }
+  };
+
+  const setPaletteOpen = (open) => {
+    focusModePalette.hidden = !open;
+    focusModePaletteToggle.setAttribute("aria-expanded", String(open));
+  };
+
+  setFocusModeTheme(focusModeTheme);
+  setFocusModeEnabled(focusModeEnabled);
+  focusModeToggle.addEventListener("click", () => setFocusModeEnabled(!focusModeEnabled, true));
+  focusModePaletteToggle.addEventListener("click", () => setPaletteOpen(focusModePalette.hidden));
+  focusModePalette.addEventListener("click", (event) => {
+    const option = event.target instanceof Element ? event.target.closest("[data-focus-theme]") : null;
+    if (!option) return;
+    setFocusModeTheme(option.dataset.focusTheme, true);
+    setFocusModeEnabled(true, true);
+    setPaletteOpen(false);
+    focusModePaletteToggle.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!focusModeControls.contains(event.target)) setPaletteOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !focusModePalette.hidden) {
+      setPaletteOpen(false);
+      focusModePaletteToggle.focus();
+    }
+  });
 
   const pageName = location.pathname.split("/").pop();
   const mainContent = document.querySelector("main");
@@ -113,22 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
       else window.location.href = button.dataset.historyBackFallback || "index.html";
     });
   });
-
-  const startBackgroundCarousel = (background) => {
-    if (background.dataset.carouselInitialized) return;
-    background.dataset.carouselInitialized = "true";
-    const slides = [...background.querySelectorAll(".hero-background-slide")];
-    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
-    if (activeIndex < 0) activeIndex = 0;
-    window.setInterval(() => {
-      slides[activeIndex].classList.remove("is-active");
-      activeIndex = (activeIndex + 1) % slides.length;
-      slides[activeIndex].classList.add("is-active");
-    }, 6600);
-  };
-  document.querySelectorAll(".hero-backgrounds, .contact-hero-backgrounds, .chatbot-backgrounds").forEach(startBackgroundCarousel);
 
   const missionSection = document.getElementById("mission-goals");
   const missionToggle = document.querySelector("[data-mission-toggle]");
@@ -220,11 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <button class="chatbot-close" id="chatbotClose" type="button" aria-label="Funga chatbot"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
         </header>
         <div class="chatbot-messages" id="chatbotMessages" aria-live="polite">
-          <div class="chatbot-backgrounds" aria-hidden="true">
-            <img class="hero-background-slide is-active" src="assets/images/hero-church-dawn.svg" alt="">
-            <img class="hero-background-slide" src="assets/images/hero-sanctuary.svg" alt="">
-            <img class="hero-background-slide" src="assets/images/hero-worship.svg" alt="">
-          </div>
           <div class="chatbot-welcome">
             <span class="chatbot-welcome-avatar" aria-hidden="true">🤖</span>
             <div class="chatbot-message bot chatbot-welcome-message"><strong>Karibu FPCT Kulangwa Hill! 🙏</strong><span>Mimi ni AI Assistant wa FPCT Kulangwa Hill.</span><span>Kwa sasa najibu kwa taarifa zilizowekwa kwenye tovuti. Unaweza kuuliza kuhusu ibada, uongozi, huduma, semina au mawasiliano; jaribu kuandika kwa namna tofauti nikikosa kuelewa.</span><span>Ujumbe wako hautumiwi kufundisha au kuboresha chatbot.</span><div class="chatbot-welcome-examples"><div class="chatbot-welcome-example"><i class="bi bi-calculator-fill" aria-hidden="true"></i><div><strong>Mfano wa hesabu</strong><span>Asilimia 25 ya 80, 12000 + 5000, au piga picha ya hesabu kwa alama ya kamera.</span></div></div><div class="chatbot-welcome-example"><i class="bi bi-question-circle-fill" aria-hidden="true"></i><div><strong>Maswali kuhusu kanisa</strong><span>Uliza kuhusu ibada, uongozi, huduma au mawasiliano.</span></div></div></div></div>
@@ -242,8 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const heroSection = document.querySelector(".hero-section");
   if (heroSection) heroSection.appendChild(chatbot);
-  const chatbotBackground = chatbot.querySelector(".chatbot-backgrounds");
-  if (chatbotBackground) startBackgroundCarousel(chatbotBackground);
 
   const chatbotToggle = document.getElementById("chatbotToggle");
   const chatbotWindow = document.getElementById("chatbotWindow");

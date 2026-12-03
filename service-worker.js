@@ -1,4 +1,4 @@
-const CACHE_NAME = "fpct-offline-v23";
+const CACHE_NAME = "fpct-offline-v24";
 const PRECACHE_URLS = [
   "index.html",
   "inde.html",
@@ -40,15 +40,7 @@ const PRECACHE_URLS = [
   "assets/images/church-meeting-fellowship.jpg",
   "assets/images/fpct-leadership-history-1964-2019.jpg",
   "assets/images/fpct-logo.jpg",
-  "assets/images/hero-bible.png",
-  "assets/images/hero-church.png",
-  "assets/images/hero-church-dawn.svg",
-  "assets/images/hero-sanctuary.svg",
-  "assets/images/hero-surrender.png",
-  "assets/images/hero-worship.svg",
-  "assets/images/worship-background-blue.jpg",
-  "assets/images/church-worship-background.jpg",
-  "assets/images/church-stage-background.jpg",
+  "assets/images/hero-mission.svg",
   "assets/images/huima-children-youth-curriculum-2024.jpg",
   "assets/images/leader-placeholder.svg",
   "assets/images/national-bishop-general.jpg",
