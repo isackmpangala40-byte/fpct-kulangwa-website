@@ -291,6 +291,12 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .leader-portrait{display:grid;place-items:center;width:142px;height:142px;margin:0 auto 17px;border:5px solid #fff;border-radius:50%;background:linear-gradient(145deg,#f7f4e9,#eef0f4);box-shadow:0 0 0 1px #e8eaf0;transition:transform .22s,box-shadow .22s;color:#bd941d;font-size:58px;overflow:hidden}
 .leader-photo{display:block;flex:0 0 120px;width:120px;height:120px;max-width:120px;aspect-ratio:1;margin:0 auto 14px;overflow:hidden;border:4px solid #fff;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #e8eaf0;transition:transform .22s,box-shadow .22s}
 .leader-photo.national-leader-photo{flex:0 0 auto;width:190px;height:205px;max-width:100%;aspect-ratio:auto;border-radius:14px;object-fit:cover}
+.coming-soon-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(145deg,#f7f4e9,#eaf3f3);color:#20283d}
+.coming-soon-spinner{width:34px;height:34px;border:4px solid rgba(39,133,166,.2);border-top-color:#2785a6;border-radius:50%;animation:coming-soon-spin 1s linear infinite}
+.coming-soon-title{font-size:13px;font-weight:800;letter-spacing:.04em}
+.coming-soon-subtitle{color:#657084;font-size:11px}
+@keyframes coming-soon-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.coming-soon-spinner{animation:none}}
 .leader-card:hover .leader-portrait,.leader-card:focus-within .leader-portrait{transform:scale(1.09);box-shadow:0 0 0 4px rgba(201,157,24,.22)}
 .leader-card:hover .leader-photo,.leader-card:focus-within .leader-photo{transform:scale(1.09);box-shadow:0 0 0 4px rgba(201,157,24,.22)}
 .leader-card h2,.leader-card h3{margin:0 0 6px;color:#20283d;font-size:15px;font-weight:750}
@@ -588,4 +594,16 @@ body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:n
   .home-page .hero-message-track{width:100%;animation:none;transform:none}
   .home-page .hero-message-copy{flex:1 1 100%;max-width:100%;padding-right:0;white-space:normal}
   .home-page .hero-message-copy--duplicate{display:none}
+}
+.church-admin-pastor{position:relative;display:flex;justify-content:center;padding-bottom:32px}
+.church-admin-pastor:after{position:absolute;bottom:0;left:50%;height:32px;border-left:1px solid #dfe2e8;content:""}
+.church-admin-roles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:28px}
+.church-admin-roles:before{position:absolute;top:0;left:12.5%;right:12.5%;border-top:1px solid #dfe2e8;content:""}
+.church-admin-roles .leader-card{width:100%;max-width:220px;margin:0 auto}
+.church-admin-roles .leader-card:before{position:absolute;top:-28px;left:50%;height:28px;border-left:1px solid #dfe2e8;content:""}
+.church-admin-team .leadership-note{margin-top:24px}
+@media(max-width:767.98px){
+  .church-admin-roles{grid-template-columns:1fr;gap:26px;padding-top:28px}
+  .church-admin-roles:before{top:0;bottom:0;left:50%;right:auto;border-top:0;border-left:1px solid #dfe2e8}
+  .church-admin-roles .leader-card{max-width:290px}
 }
