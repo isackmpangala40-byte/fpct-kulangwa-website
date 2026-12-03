@@ -242,10 +242,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <button type="submit" aria-label="Tuma ujumbe"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
         </form>
       </section>`;
-    document.body.appendChild(chatbot);
   }
-  const heroSection = document.querySelector(".hero-section");
-  if (heroSection) heroSection.appendChild(chatbot);
+  const footerContainer = document.querySelector(".site-footer .container");
+  if (footerContainer) footerContainer.appendChild(chatbot);
+  else document.body.appendChild(chatbot);
 
   const chatbotToggle = document.getElementById("chatbotToggle");
   const chatbotWindow = document.getElementById("chatbotWindow");

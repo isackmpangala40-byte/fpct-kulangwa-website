@@ -2,6 +2,7 @@
 :root{--ink:#20283d;--muted:#697386;--gold:#e6bd35;--line:#eceef2}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,Arial,sans-serif;font-size:17px;color:var(--ink);background:#fff}
+body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:url("../assets/images/fpct-logo.jpg") center center/clamp(280px,42vw,520px) auto no-repeat;opacity:.045}
 a{text-decoration:none}
 .site-header{position:sticky;top:0;z-index:1050;background:rgba(255,255,255,.97);border-bottom:1px solid #f0f1f4}
 .navbar{padding:13px 0}
@@ -297,7 +298,7 @@ img:not(.brand-logo){filter:brightness(1.1)}
 @media(min-width:992px){.navbar .dropdown>.dropdown-toggle{cursor:pointer}}
 @media(max-width:850px){.contact-content{grid-template-columns:1fr;max-width:650px!important;padding-top:48px;padding-bottom:58px}.contact-details{padding-bottom:0}.contact-hero{padding:64px 20px 72px}}
 @media(max-width:991.98px){.navbar-collapse{padding-top:14px}.navbar-nav{align-items:stretch!important}.nav-link{text-align:left;width:100%;padding:11px 5px!important}.contact-link{display:inline-block;width:auto;margin:7px 0}.dropdown-menu{box-shadow:none;border-radius:9px;margin:0 0 8px;background:#fafbfc}.hero-section{min-height:500px;padding:75px 20px 100px}.quick-access .container{grid-template-columns:repeat(2,1fr)}.mission-goals-grid,.seminar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767.98px){.hero-background-image{object-position:75% center}.hero-backgrounds:after{background:linear-gradient(90deg,rgba(9,20,34,.78),rgba(9,20,34,.48))}}
+@media(max-width:767.98px){.hero-background-image{object-position:90% center}.hero-backgrounds:after{background:linear-gradient(90deg,rgba(9,20,34,.78),rgba(9,20,34,.48))}}
 @media(max-width:575px){.brand-logo{width:70px;height:62px}.brand-title{font-size:10px}.hero-content h1{letter-spacing:-2.5px}.hero-description{font-size:14px}.quick-access{margin-top:0;padding:0 12px}.quick-access .container{gap:5px;padding:5px}.quick-access a,.quick-access-mission{padding:10px 7px;font-size:11px;gap:6px}.quick-access i{font-size:16px}.mission-section{padding:58px 15px 64px}.mission-goals-grid,.seminar-grid,.ministries-grid,.weekly-schedule-grid,.media-events-grid{grid-template-columns:1fr}.mission-goal-card{padding:21px}.mission-actions{align-items:stretch;flex-direction:column}.mission-visit-link,.mission-home-link{width:100%;text-align:center}.weekly-schedule{padding-top:58px}.schedule-page-cta{align-items:flex-start;flex-wrap:wrap;gap:14px;padding:19px}.schedule-page-cta>div{flex:1 1 190px}.schedule-page-cta .ministry-open-link{margin-left:60px}.welcome-section{padding:75px 20px}.site-footer .container{display:block;text-align:center}.site-footer .copyright{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.recipient-choice span{transition:none}.recipient-choice:hover span{transform:none}}
 .navbar-toggler{transition:background .2s,border-color .2s,box-shadow .2s}
@@ -471,7 +472,7 @@ body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:n
 }
 
 .chatbot{position:fixed;left:22px;bottom:22px;z-index:1200;font-family:Inter,Arial,sans-serif}
-.hero-section>.chatbot{position:absolute;left:22px;bottom:22px;z-index:3}
+.site-footer .chatbot{position:static;left:auto;bottom:auto;z-index:auto;display:flex;justify-content:center;margin:0}
 .chatbot-toggle{display:inline-flex;align-items:center;gap:9px;min-height:56px;padding:0 17px;border:0;border-radius:30px;background:linear-gradient(135deg,#2c8a47,#2785a6);color:#fff;box-shadow:0 12px 30px rgba(31,105,73,.32);cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
 .chatbot-toggle-label{line-height:1.2}
 .chatbot-toggle i{position:relative;z-index:1;display:block;flex:0 0 24px;width:24px;height:24px;line-height:24px;text-align:center;font-size:22px}
