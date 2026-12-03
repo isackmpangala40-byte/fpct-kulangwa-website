@@ -561,6 +561,7 @@ body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:n
 .home-page.focus-mode .site-header{position:sticky;background:var(--focus-bg);background-image:none;border-color:var(--focus-border)}
 .home-page.focus-mode .brand-title,.home-page.focus-mode .navbar-nav .nav-link{color:var(--focus-text)!important}
 .home-page.focus-mode .navbar-nav .contact-link{border-color:var(--focus-border)}
+.home-page.focus-mode .navbar-nav .contact-link:hover,.home-page.focus-mode .navbar-nav .contact-link:focus-visible{background:#e8c85f;border-color:#e8c85f;color:#172131!important}
 .home-page.focus-mode .hero-message-track{width:100%;transform:none}
 .home-page.focus-mode .hero-message-copy{flex:1 1 100%;max-width:100%;padding-right:0;white-space:normal}
 .home-page.focus-mode .hero-message-copy--duplicate{display:none}
