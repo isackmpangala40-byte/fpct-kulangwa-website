@@ -516,3 +516,62 @@ body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:n
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @keyframes chatbot-appear{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:575px){.chatbot{left:12px;bottom:12px}.chatbot-toggle{min-height:50px;gap:8px;padding:0 12px;font-size:11px}.chatbot-toggle i{flex-basis:20px;width:20px;height:20px;line-height:20px;font-size:20px}.chatbot-window{left:12px;bottom:82px;height:min(500px,calc(100vh - 102px))}}
+
+.home-page .site-header{position:absolute;top:0;right:0;left:0;z-index:1050;background:linear-gradient(180deg,rgba(8,15,28,.94),rgba(8,15,28,.5));border-bottom:1px solid rgba(255,255,255,.16)}
+.home-page .navbar{padding:9px 0}
+.home-page .navbar-brand{gap:10px;margin-right:20px}
+.home-page .brand-logo{width:64px;height:60px;padding:2px;border-radius:50%;background:#fff}
+.home-page .brand-title{color:#fff;font-size:11px;line-height:1.28}
+.home-page .brand-location{color:#f0cf62}
+.home-page .brand-church-icon{color:#8ed6d0}
+.home-page .navbar-nav{gap:clamp(0px,.35vw,6px)}
+.home-page .navbar-nav .nav-link{padding:12px 6px!important;color:rgba(255,255,255,.9)!important;font-size:clamp(9px,.8vw,11px);font-weight:700;letter-spacing:.075em;text-transform:uppercase}
+.home-page .navbar-nav .nav-link:hover,.home-page .navbar-nav .nav-link:focus-visible{color:#8ed6d0!important}
+.home-page .navbar-nav .nav-link.active{color:#f0cf62!important}
+.home-page .navbar-nav .contact-link{margin-left:5px;padding:9px 12px!important;border-color:rgba(255,255,255,.42);border-radius:4px}
+.home-page .navbar-nav .dropdown-menu{border-color:rgba(255,255,255,.16);background:rgba(10,21,37,.97)}
+.home-page .navbar-nav .dropdown-item{color:rgba(255,255,255,.9)!important}
+.home-page .navbar-nav .dropdown-item:hover,.home-page .navbar-nav .dropdown-item:focus-visible{background:rgba(255,255,255,.1);color:#8ed6d0!important}
+.home-page .hero-section{min-height:clamp(580px,78vh,760px);align-items:center;padding:145px clamp(22px,6vw,92px) 88px}
+.home-page .hero-backgrounds:after{background:linear-gradient(90deg,rgba(7,17,31,.88),rgba(7,17,31,.62) 48%,rgba(7,17,31,.2) 100%)}
+.home-page .hero-content{max-width:760px}
+.home-page .hero-content h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,5.5vw,76px);font-weight:700;letter-spacing:-.025em;line-height:1.08;text-shadow:0 3px 20px rgba(0,0,0,.24)}
+.home-page .hero-subtitle{border:0;border-radius:0;padding:0;background:transparent;color:#8edbd2;font-size:clamp(18px,2.1vw,25px);letter-spacing:0}
+.home-page .hero-church-icon{color:#8edbd2}
+.home-page .hero-description{max-width:560px;font-size:16px}
+.home-page .primary-button{background:#e8c85f;border-color:#e8c85f;color:#172131}
+.home-page .primary-button:hover,.home-page .primary-button:focus-visible{background:#fff;border-color:#fff;color:#172131}
+.home-page .quick-access{z-index:4;margin-top:-30px;padding:0 clamp(16px,5vw,72px)}
+.home-page .quick-access .container{max-width:1180px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;border-radius:12px;background:#fff;box-shadow:0 18px 46px rgba(12,21,38,.16);overflow:hidden}
+.home-page .quick-access a,.home-page .quick-access-mission{min-height:66px;justify-content:flex-start;padding:12px 16px;border:0;border-right:1px solid #edf0f3;border-radius:0;background:#fff;font-size:12px}
+.home-page .quick-access a:last-child{border-right:0}
+.home-page.focus-mode .site-header{position:sticky;background:var(--focus-bg);background-image:none;border-color:var(--focus-border)}
+.home-page.focus-mode .brand-title,.home-page.focus-mode .navbar-nav .nav-link{color:var(--focus-text)!important}
+.home-page.focus-mode .navbar-nav .contact-link{border-color:var(--focus-border)}
+@media(max-width:991.98px){
+  .home-page .navbar-toggler{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
+  .home-page .navbar-toggler-icon{filter:invert(1)}
+  .home-page .navbar-collapse{margin-top:7px;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(8,15,28,.97)}
+  .home-page .navbar-nav{align-items:stretch}
+  .home-page .navbar-nav .nav-link{width:100%;padding:10px 5px!important;font-size:11px}
+  .home-page .navbar-nav .contact-link{width:fit-content;margin:6px 0;padding:9px 12px!important}
+  .home-page .hero-section{min-height:660px;align-items:flex-end;padding:130px 22px 68px}
+  .home-page .hero-backgrounds:after{background:linear-gradient(90deg,rgba(7,17,31,.94),rgba(7,17,31,.66) 55%,rgba(7,17,31,.3))}
+  .home-page .hero-content h1{font-size:clamp(38px,8.5vw,54px)}
+  .home-page .hero-subtitle,.home-page .hero-description,.home-page .hero-actions,.home-page .hero-message-marquee{margin-left:0}
+  .home-page .quick-access .container{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-page .quick-access a:nth-child(2){border-right:0}
+  .home-page .quick-access :nth-child(-n+2){border-bottom:1px solid #edf0f3}
+}
+@media(max-width:575px){
+  .home-page .navbar{padding:5px 0}
+  .home-page .brand-logo{width:52px;height:50px}
+  .home-page .brand-title{font-size:9px}
+  .home-page .hero-section{min-height:640px;padding-right:20px;padding-left:20px}
+  .home-page .hero-background-image{object-position:72% center}
+  .home-page .hero-content h1{letter-spacing:-1.5px}
+  .home-page .hero-subtitle{font-size:18px}
+  .home-page .hero-description{font-size:15px}
+  .home-page .quick-access{margin-top:-22px}
+  .home-page .quick-access a,.home-page .quick-access-mission{min-height:58px;padding:9px 10px;font-size:11px}
+}

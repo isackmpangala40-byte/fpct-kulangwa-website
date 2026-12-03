@@ -63,9 +63,9 @@
     <ellipse cx="1230" cy="290" rx="76" ry="162" stroke="#EAF8F7" stroke-opacity=".35" stroke-width="2"/>
     <circle cx="1230" cy="290" r="162" fill="url(#sphere-shade)"/>
     <g class="fpct-watermark">
-      <ellipse cx="1230" cy="295" rx="73" ry="49" fill="#F5D735" fill-opacity=".82" stroke="#20283D" stroke-opacity=".7" stroke-width="2"/>
-      <path d="M1230 256v50m-20-30h40" stroke="#697386" stroke-width="9" stroke-linecap="square"/>
-      <text x="1230" y="331" fill="#111827" font-family="Arial,sans-serif" font-size="29" font-weight="800" text-anchor="middle">FPCT</text>
+      <ellipse cx="1230" cy="295" rx="62" ry="42" fill="#F5D735" fill-opacity=".82" stroke="#20283D" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M1230 261v42m-17-25h34" stroke="#697386" stroke-width="7" stroke-linecap="square"/>
+      <text x="1230" y="326" fill="#111827" font-family="Arial,sans-serif" font-size="23" font-weight="800" text-anchor="middle">FPCT</text>
     </g>
   </g>
   <path d="M1060 250c20-80 88-132 170-132 91 0 166 62 181 146" stroke="#FFE7A3" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
