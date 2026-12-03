@@ -38,9 +38,11 @@ img:not(.brand-logo){filter:brightness(1.1)}
 .hero-description{max-width:610px;margin:0 0 0 24px;color:rgba(255,255,255,.9);font-size:16px;line-height:1.7}
 .hero-actions{display:flex;justify-content:flex-start;align-items:center;gap:14px;margin:28px 0 0 24px;flex-wrap:wrap}
 .hero-message-marquee{max-width:920px;margin:24px 0 0 24px;overflow:hidden;color:#fff}
-.hero-message-track{display:flex;width:100%;justify-content:flex-start}
-.hero-message-copy{flex:1 1 100%;min-width:0;color:#fff;font-size:15px;font-weight:700;line-height:1.6;letter-spacing:.2px;white-space:normal;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.hero-message-track{display:flex;width:max-content;justify-content:flex-start;animation:hero-message-scroll 22s linear infinite}
+.hero-message-track:hover{animation-play-state:paused}
+.hero-message-copy{flex:0 0 auto;min-width:0;padding-right:4rem;color:#fff;font-size:15px;font-weight:700;line-height:1.6;letter-spacing:.2px;white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,.7)}
 .hero-message-copy span{color:inherit}
+@keyframes hero-message-scroll{to{transform:translateX(-50%)}}
 .hero-actions .secondary-button{color:#fff;border-color:rgba(255,255,255,.55)}
 .primary-button,.secondary-button{display:inline-flex;align-items:center;gap:12px;border-radius:28px;padding:13px 22px;font-size:13px;font-weight:650;transition:.2s}
 .primary-button{background:#fff;color:#293247;border:1px solid #dfe2e8}
@@ -548,6 +550,9 @@ body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:n
 .home-page.focus-mode .site-header{position:sticky;background:var(--focus-bg);background-image:none;border-color:var(--focus-border)}
 .home-page.focus-mode .brand-title,.home-page.focus-mode .navbar-nav .nav-link{color:var(--focus-text)!important}
 .home-page.focus-mode .navbar-nav .contact-link{border-color:var(--focus-border)}
+.home-page.focus-mode .hero-message-track{width:100%;transform:none}
+.home-page.focus-mode .hero-message-copy{flex:1 1 100%;max-width:100%;padding-right:0;white-space:normal}
+.home-page.focus-mode .hero-message-copy--duplicate{display:none}
 @media(max-width:991.98px){
   .home-page .navbar-toggler{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
   .home-page .navbar-toggler-icon{filter:invert(1)}
@@ -574,4 +579,9 @@ body.focus-mode *,body.focus-mode *::before,body.focus-mode *::after{animation:n
   .home-page .hero-description{font-size:15px}
   .home-page .quick-access{margin-top:-22px}
   .home-page .quick-access a,.home-page .quick-access-mission{min-height:58px;padding:9px 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .hero-message-track{width:100%;animation:none;transform:none}
+  .home-page .hero-message-copy{flex:1 1 100%;max-width:100%;padding-right:0;white-space:normal}
+  .home-page .hero-message-copy--duplicate{display:none}
 }
