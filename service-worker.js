@@ -1,4 +1,4 @@
-const CACHE_NAME = "fpct-offline-v21";
+const CACHE_NAME = "fpct-offline-v23";
 const PRECACHE_URLS = [
   "index.html",
   "inde.html",

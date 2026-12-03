@@ -8,6 +8,87 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("currentYear");
   if (year) year.textContent = new Date().getFullYear();
 
+  const copyright = document.querySelector(".site-footer .copyright");
+  if (copyright) {
+    const copyrightText = document.createElement("span");
+    copyrightText.className = "copyright-text";
+    while (copyright.firstChild) copyrightText.appendChild(copyright.firstChild);
+
+    const focusModeControls = document.createElement("span");
+    focusModeControls.className = "focus-mode-controls";
+    const focusModeToggle = document.createElement("button");
+    focusModeToggle.className = "focus-mode-toggle";
+    focusModeToggle.type = "button";
+    focusModeToggle.setAttribute("aria-controls", "focusModePalette");
+    focusModeToggle.setAttribute("aria-expanded", "false");
+    focusModeToggle.setAttribute("aria-label", "Chagua rangi ya Focus Mode");
+    focusModeToggle.innerHTML = '<i class="bi bi-eye" aria-hidden="true"></i> Focus Mode';
+
+    const focusModePalette = document.createElement("span");
+    focusModePalette.className = "focus-mode-palette";
+    focusModePalette.id = "focusModePalette";
+    focusModePalette.setAttribute("role", "group");
+    focusModePalette.setAttribute("aria-label", "Chagua rangi ya Focus Mode");
+    focusModePalette.hidden = true;
+    focusModePalette.innerHTML = `
+      <span class="focus-mode-palette-title">Chagua mandhari</span>
+      <button class="focus-mode-option" type="button" data-focus-theme="blue" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-blue" aria-hidden="true"></span>Bluu iliyokolea</button>
+      <button class="focus-mode-option" type="button" data-focus-theme="black" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-black" aria-hidden="true"></span>Nyeusi</button>
+      <button class="focus-mode-option" type="button" data-focus-theme="yellow-white" aria-pressed="false"><span class="focus-mode-swatch focus-mode-swatch-yellow-white" aria-hidden="true"></span>Njano na nyeupe</button>
+      <button class="focus-mode-option focus-mode-option-off" type="button" data-focus-theme="off">Zima Focus Mode</button>`;
+    focusModeControls.append(focusModeToggle, focusModePalette);
+    copyright.append(focusModeControls, copyrightText);
+
+    const setPaletteOpen = (open) => {
+      focusModePalette.hidden = !open;
+      focusModeToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    const setFocusTheme = (theme, persist = false) => {
+      const themes = ["blue", "black", "yellow-white"];
+      document.body.classList.remove("focus-mode", ...themes.map((name) => `focus-mode-${name}`));
+      if (themes.includes(theme)) document.body.classList.add("focus-mode", `focus-mode-${theme}`);
+      focusModePalette.querySelectorAll("[data-focus-theme]").forEach((option) => {
+        option.setAttribute("aria-pressed", String(option.dataset.focusTheme === theme));
+      });
+      if (persist) {
+        try {
+          window.localStorage.setItem("fpct-focus-mode", theme);
+        } catch (error) {
+          console.error("Focus Mode preference could not be saved:", error);
+        }
+      }
+    };
+
+    let focusTheme = "off";
+    try {
+      const savedTheme = window.localStorage.getItem("fpct-focus-mode");
+      if (["blue", "black", "yellow-white", "off"].includes(savedTheme)) focusTheme = savedTheme;
+      else if (savedTheme === "enabled") focusTheme = "blue";
+      else if (savedTheme !== null && savedTheme !== "disabled") console.error("Invalid Focus Mode preference:", savedTheme);
+    } catch (error) {
+      console.error("Focus Mode preference could not be loaded:", error);
+    }
+    setFocusTheme(focusTheme);
+    focusModeToggle.addEventListener("click", () => setPaletteOpen(focusModePalette.hidden));
+    focusModePalette.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-focus-theme]");
+      if (!option) return;
+      setFocusTheme(option.dataset.focusTheme, true);
+      setPaletteOpen(false);
+      focusModeToggle.focus();
+    });
+    document.addEventListener("click", (event) => {
+      if (!focusModeControls.contains(event.target)) setPaletteOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !focusModePalette.hidden) {
+        setPaletteOpen(false);
+        focusModeToggle.focus();
+      }
+    });
+  }
+
   const pageName = location.pathname.split("/").pop();
   const mainContent = document.querySelector("main");
   const hasVisibleHistoryButton = [...document.querySelectorAll("[data-history-back]")]
