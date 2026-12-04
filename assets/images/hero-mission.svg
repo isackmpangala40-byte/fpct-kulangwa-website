@@ -37,6 +37,9 @@
     <clipPath id="globe-clip">
       <circle cx="1230" cy="290" r="162"/>
     </clipPath>
+    <clipPath id="fpct-badge-clip" clipPathUnits="userSpaceOnUse">
+      <ellipse cx="1230" cy="295" rx="62" ry="42"/>
+    </clipPath>
     <style>
       .globe-spin{transform-box:view-box;transform-origin:1230px 290px}
       .globe-spin{animation:globe-turn 48s linear infinite}
@@ -55,7 +58,7 @@
   <circle cx="1230" cy="290" r="184" fill="#B5ECF0" fill-opacity=".16"/>
   <circle cx="1230" cy="290" r="162" fill="url(#ocean)" stroke="#E8F7F1" stroke-opacity=".9" stroke-width="5"/>
   <g clip-path="url(#globe-clip)">
-    <g class="globe-spin" fill="url(#land)" stroke="#DDE9BD" stroke-opacity=".46" stroke-width="2" stroke-linejoin="round">
+    <g class="globe-spin" fill="url(#land)" stroke="#E8F0C8" stroke-opacity=".72" stroke-width="2.5" stroke-linejoin="round">
       <path d="m1063 195 12-18 20-10 24-3 15 9 23 2 17 12 17 3 12 13-9 12-15 1-9 12-18 4-8 17-15 5-5 14-13 7-9-9-3-17-15-7-6-16-14-9-3-17-14-7-6-14 7-5Zm81 66 8 6 6 13 12 8 3 17-10 8-5-14-11-9-7-17 4-12Zm-2 42 13-8 15 6 8 19 13 14 9 23-6 27-12 29-8 34-13 24-11-14-4-27-12-19-4-24-10-21 5-22-9-20 8-21-5-20 13-10Zm78-113 10-10 12 3 10-6 13 3 8-9 20 3 9-6 26 6 14 9 17-1 16 9 19 4 14 14-7 11-18 1-12 10-21-2-12 10-17-3-11 9-18-7-9-14-14-5-11-13-17-1-8-13-16-1-7-11-15-2-4-9Zm95 55 10 4 5 11 15 5 9 12-6 12-12-2-8-9-12-4-6-12 5-17Zm-38 14 11 2 10 12-2 13-8 2-6-10-10-5 5-14Zm-16 26 16 2 13 10 9 21 2 22-11 22-12 17-9 29-12 13-10-9-4-23-12-16 3-20-13-16 1-22-9-17 8-16 14-4 8-13 18-4Zm64 102 17-6 21 4 18 11 12 20-10 16-22-2-15-10-20-1-13-13 12-19Zm-245-187 12-6 14 4 6 11-8 9-14-3-8-7-2-8Zm229 87 7-7 9 5-2 13-9 4-5-7Zm-18 30 9-4 9 7-4 10-11 1-5-6 2-8Z"/>
       <path d="m1118 157 17-12 18 3 13 12-5 13-16 5-13-7-14-14Zm127 35 12-7 10 4 3 8-13 3-12-8Zm-44 66 7-6 7 4-2 9-7 2-5-9Zm70 89 9-4 12 6 7 12-9 8-13-5-6-10v-7Z"/>
     </g>
@@ -64,7 +67,14 @@
     <circle cx="1230" cy="290" r="162" fill="url(#sphere-shade)"/>
     <g class="fpct-watermark">
       <ellipse cx="1230" cy="295" rx="62" ry="42" fill="#F5D735" fill-opacity=".82" stroke="#20283D" stroke-opacity=".7" stroke-width="2"/>
-      <path d="M1230 261v42m-17-25h34" stroke="#697386" stroke-width="7" stroke-linecap="square"/>
+      <g clip-path="url(#fpct-badge-clip)" transform="translate(5 0)" fill="#92B64E" stroke="#536B38" stroke-width="1">
+        <path d="m1177 276 8-5 9 2 5 6-5 5 2 5-7 5-7-3-2-6-5-2 2-7Z" fill="#A3BD59"/>
+        <path d="m1194 295 7 1 4 6-2 6 1 6-4 8-4-6-1-7-4-5 3-9Z" fill="#75AA4E"/>
+        <path d="m1208 275 8-4 8 3 6-2 9 3 6-3 11 4 10-1 7 6-4 5-11-1-7 4-9-2-8 4-8-3-9 4-8-5-9 1-4-5 7-4-3-4Z" fill="#A0BC58"/>
+        <path d="m1217 286 8-3 7 4 2 7 4 7-4 7-3 8-5 5-4-6-2-8-5-6 2-8-3-4 3-3Z" fill="#1F9952" stroke="#17623B"/>
+        <path d="m1255 300 7-2 7 4-3 5-7 1-5-4 1-4Z" fill="#78AE4B"/>
+      </g>
+      <path d="M1242 261v42m-17-25h34" stroke="#697386" stroke-width="7" stroke-linecap="square"/>
       <text x="1230" y="326" fill="#111827" font-family="Arial,sans-serif" font-size="23" font-weight="800" text-anchor="middle">FPCT</text>
     </g>
   </g>
