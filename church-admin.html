@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mfumo salama wa mapato, mahudhurio na wanachama wa FPCT Kulangwa Hill.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mfumo wa Kanisa | FPCT Kulangwa Hill</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/church-admin.css" rel="stylesheet">
+  <script src="js/church-admin.js" defer></script>
+</head>
+<body class="church-admin-page">
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      <span class="admin-brand-label">FPCT Kulangwa Hill</span>
+      <span class="admin-brand-watermark" aria-hidden="true">FPCT</span>
+    </a>
+    <span class="admin-header-label">Mfumo wa usimamizi</span>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-intro" id="adminIntro">
+      <div class="admin-intro-copy">
+        <span class="section-kicker">USIMAMIZI WA KANISA</span>
+        <h1>Mapato, mahudhurio na wanachama</h1>
+        <p>Taarifa za kanisa, zimepangwa kwa usalama na kwa urahisi.</p>
+      </div>
+      <div class="admin-intro-art" aria-hidden="true">
+        <span class="admin-art-orbit admin-art-orbit-one"></span>
+        <span class="admin-art-orbit admin-art-orbit-two"></span>
+        <span class="admin-art-icon"><i class="bi bi-bar-chart-line-fill"></i></span>
+        <span class="admin-art-cross"><span class="admin-cross-shape"></span></span>
+      </div>
+    </section>
+
+    <section class="admin-card admin-auth-card" id="authPanel">
+      <div id="loginPanel">
+        <h2>Ingia kwenye mfumo</h2>
+        <p>Tumia jina la kuingia, password na PIN yako ya tarakimu 6.</p>
+        <form id="loginForm" class="admin-form">
+          <label for="loginUsername">Jina la kuingia</label>
+          <input id="loginUsername" name="username" autocomplete="username" required minlength="3" maxlength="32">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128">
+          <label for="loginPin">PIN ya tarakimu 6</label>
+          <input id="loginPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+          <button class="admin-primary-button" type="submit">Ingia <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i></button>
+          <p class="admin-message" id="loginMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="bootstrapPanel" hidden>
+        <h2>Sanidi akaunti ya kwanza ya mchungaji</h2>
+        <p>Hatua hii hufanyika mara moja tu. Ingiza ufunguo wa usakinishaji uliowekwa kwenye Cloudflare.</p>
+        <form id="bootstrapForm" class="admin-form">
+          <label for="bootstrapSecret">Ufunguo wa usakinishaji</label>
+          <input id="bootstrapSecret" name="bootstrapSecret" type="password" autocomplete="off" required>
+          <label for="bootstrapName">Jina kamili la mchungaji</label>
+          <input id="bootstrapName" name="fullName" autocomplete="name" required maxlength="120">
+          <label for="bootstrapUsername">Jina la kuingia</label>
+          <input id="bootstrapUsername" name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}">
+          <label for="bootstrapPassword">Password mpya (angalau herufi 12)</label>
+          <input id="bootstrapPassword" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+          <label for="bootstrapPin">PIN mpya ya tarakimu 6</label>
+          <input id="bootstrapPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" required>
+          <button class="admin-primary-button" type="submit">Unda akaunti ya mchungaji</button>
+          <p class="admin-message" id="bootstrapMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-app" id="appPanel" hidden>
+      <section class="admin-welcome">
+        <div>
+          <span class="admin-welcome-kicker">DASHBOARD YA KANISA</span>
+          <h2>Karibu, <span id="welcomeName"></span></h2>
+          <p>Muhtasari wa uaminifu, huduma na maendeleo ya FPCT Kulangwa Hill.</p>
+        </div>
+        <div class="admin-welcome-date">
+          <span class="admin-welcome-date-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+          <span><strong id="adminCurrentDate"></strong><small id="welcomeRole"></small></span>
+        </div>
+      </section>
+      <div class="admin-session-bar">
+        <div><strong id="currentUserName"></strong><span id="currentUserRole"></span></div>
+        <button class="admin-secondary-button" id="logoutButton" type="button">Toka <i class="bi bi-box-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <nav class="admin-quick-nav" aria-label="Sehemu za mfumo">
+        <a id="navOverview" href="#pastorOverview"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Muhtasari</span><span class="admin-nav-watermark" aria-hidden="true">FPCT</span></a>
+        <a href="#incomeEntryCard"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Mapato</span><span class="admin-nav-watermark" aria-hidden="true">FPCT</span></a>
+        <a href="#attendanceCard"><i class="bi bi-people-fill" aria-hidden="true"></i><span>Mahudhurio</span><span class="admin-nav-watermark" aria-hidden="true">FPCT</span></a>
+        <a id="navMembers" href="#memberAdminPanel"><i class="bi bi-person-lines-fill" aria-hidden="true"></i><span>Washirika</span><span class="admin-nav-watermark" aria-hidden="true">FPCT</span></a>
+        <a id="navIncomeReview" href="#incomeReviewPanel"><i class="bi bi-receipt" aria-hidden="true"></i><span id="navIncomeReviewLabel">Uthibitisho</span><span class="admin-nav-watermark" aria-hidden="true">FPCT</span></a>
+        <a id="navStaff" href="#staffAdminPanel"><i class="bi bi-person-gear" aria-hidden="true"></i><span>Watumishi</span><span class="admin-nav-watermark" aria-hidden="true">FPCT</span></a>
+      </nav>
+      <p class="admin-message" id="appMessage" role="status" aria-live="polite"></p>
+
+      <section class="admin-card" id="pastorOverview" hidden>
+        <div class="admin-section-heading">
+          <div><span class="section-kicker">MUHTASARI WA KIPINDI</span><h2>Hali ya kanisa</h2></div>
+          <form id="reportPeriodForm" class="admin-period-form">
+            <label for="reportFrom">Kuanzia<input id="reportFrom" name="from" type="date" required></label>
+            <label for="reportTo">Mpaka<input id="reportTo" name="to" type="date" required></label>
+            <button class="admin-secondary-button" id="refreshButton" type="submit"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Sasisha ripoti</button>
+          </form>
+        </div>
+        <div class="admin-stat-grid">
+          <article class="admin-stat admin-stat-income">
+            <span class="admin-stat-icon"><i class="bi bi-cash-coin" aria-hidden="true"></i></span>
+            <span class="admin-stat-label">Mapato yaliyoidhinishwa</span><strong id="approvedTotal">—</strong>
+            <small>Katika kipindi kilichochaguliwa</small>
+          </article>
+          <article class="admin-stat admin-stat-members">
+            <span class="admin-stat-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <span class="admin-stat-label">Washirika hai</span><strong id="activeMembers">—</strong>
+            <small>Waliowekwa hai na mchungaji</small>
+          </article>
+          <article class="admin-stat admin-stat-followup">
+            <span class="admin-stat-icon"><i class="bi bi-person-exclamation" aria-hidden="true"></i></span>
+            <span class="admin-stat-label">Ufuatiliaji</span><strong id="inactiveMembers">—</strong>
+            <small>Waliowekwa kuwa si hai</small>
+          </article>
+          <article class="admin-stat admin-stat-pending">
+            <span class="admin-stat-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+            <span class="admin-stat-label">Mapato yanayosubiri</span><strong id="pendingTotal">—</strong>
+            <small id="pendingCount"></small>
+          </article>
+        </div>
+        <p class="admin-rule-note">Mahudhurio huhesabiwa kwa jumla ya kila ibada; mchungaji husasisha hali za washirika mmoja mmoja.</p>
+        <div class="admin-visual-grid">
+          <section class="admin-chart-card" aria-labelledby="incomeBreakdownTitle">
+            <div class="admin-card-heading">
+              <div><span class="section-kicker">MCHANGANUO</span><h3 id="incomeBreakdownTitle">Mapato kwa aina</h3></div>
+              <span class="admin-chart-range"><i class="bi bi-calendar3" aria-hidden="true"></i> <span id="incomeChartPeriod">Kipindi hiki</span></span>
+            </div>
+            <div class="admin-donut-layout">
+              <div class="admin-donut-wrap">
+                <svg class="admin-donut" viewBox="0 0 42 42" role="img" aria-labelledby="incomeDonutTitle incomeDonutDescription">
+                  <title id="incomeDonutTitle">Mgawanyo wa mapato</title>
+                  <desc id="incomeDonutDescription">Chati ya duara ya mapato yaliyoidhinishwa kwa aina.</desc>
+                  <circle class="admin-donut-track" cx="21" cy="21" r="15.9"></circle>
+                  <circle class="admin-donut-segment segment-thanksgiving" data-category="thanksgiving" cx="21" cy="21" r="15.9"></circle>
+                  <circle class="admin-donut-segment segment-zaka" data-category="zaka" cx="21" cy="21" r="15.9"></circle>
+                  <circle class="admin-donut-segment segment-tithe" data-category="tithe" cx="21" cy="21" r="15.9"></circle>
+                  <circle class="admin-donut-segment segment-development" data-category="development" cx="21" cy="21" r="15.9"></circle>
+                </svg>
+                <div class="admin-donut-center"><strong id="incomeDonutTotal">0</strong><span>TZS</span></div>
+              </div>
+              <ul class="admin-chart-legend" id="incomeLegend" aria-label="Mapato kwa aina"></ul>
+            </div>
+          </section>
+          <aside class="admin-insight-card">
+            <span class="admin-insight-icon"><i class="bi bi-lightbulb-fill" aria-hidden="true"></i></span>
+            <span class="section-kicker">KUMBUKA</span>
+            <h3>Ukuaji huanza na taarifa sahihi</h3>
+            <p id="reportInsight">Rekodi kila sadaka na kila ibada kwa wakati ili kuona maendeleo halisi ya kanisa.</p>
+            <a href="#attendanceCard" class="admin-insight-link">Angalia mahudhurio <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </aside>
+        </div>
+        <div class="admin-table-wrap admin-summary-table">
+          <table class="admin-table">
+            <thead><tr><th>Aina ya mapato</th><th>Jumla (TZS)</th><th>Taarifa</th></tr></thead>
+            <tbody id="incomeSummary"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-card" id="forecastPanel" hidden>
+        <div class="admin-section-heading">
+          <div><span class="section-kicker">MAKADIRIO YA MIEZI 3</span><h2>Mwenendo unaoonekana</h2></div>
+        </div>
+        <p class="admin-rule-note" id="forecastMethod"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Aina ya mapato</th><th>Mwezi 1</th><th>Mwezi 2</th><th>Mwezi 3</th></tr></thead>
+            <tbody id="incomeForecast"></tbody>
+          </table>
+        </div>
+        <p class="admin-forecast-attendance" id="attendanceForecast"></p>
+        <ul class="admin-recommendations" id="recommendations"></ul>
+      </section>
+
+      <div class="admin-work-grid">
+        <section class="admin-card admin-work-card" id="incomeEntryCard">
+          <span class="section-kicker">MAPATO</span>
+          <h2>Wasilisha taarifa ya mapato</h2>
+          <p>Taarifa itasubiri idhini ya mchungaji kabla ya kujumlishwa kwenye ripoti.</p>
+          <form id="incomeForm" class="admin-form">
+            <label for="incomeDate">Tarehe</label>
+            <input id="incomeDate" name="incomeDate" type="date" required>
+            <label for="incomeCategory">Aina ya mapato</label>
+            <select id="incomeCategory" name="category" required>
+              <option value="thanksgiving">Sadaka ya shukrani</option>
+              <option value="zaka">Zaka</option>
+              <option value="tithe">Fungu la kumi</option>
+              <option value="development">Sadaka ya maendeleo</option>
+            </select>
+            <label for="incomeAmount">Kiasi kwa shilingi za Tanzania</label>
+            <input id="incomeAmount" name="amountTzs" type="number" min="1" step="1" inputmode="numeric" required>
+            <label for="incomeNote">Maelezo (hiari)</label>
+            <textarea id="incomeNote" name="note" rows="2" maxlength="500"></textarea>
+            <button class="admin-primary-button" type="submit">Wasilisha mapato</button>
+            <p class="admin-message" id="incomeMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="admin-card admin-work-card" id="attendanceCard">
+          <span class="section-kicker">MAHUDHURIO</span>
+          <h2>Rekodi idadi ya waliohudhuria</h2>
+          <p>Weka jumla ya waliohudhuria bila kuingiza majina yao. Majina ya washirika yanaweza kuongezwa taratibu kwenye sehemu ya Washirika.</p>
+          <form id="meetingForm" class="admin-form">
+            <label for="meetingDate">Tarehe ya ibada</label>
+            <input id="meetingDate" name="meetingDate" type="date" required>
+            <label for="meetingTitle">Jina la ibada</label>
+            <input id="meetingTitle" name="title" maxlength="80" placeholder="Mfano: Ibada ya Jumapili" required>
+            <label for="meetingAttendanceCount">Jumla ya waliohudhuria</label>
+            <input id="meetingAttendanceCount" name="attendanceCount" type="number" min="0" max="100000" step="1" inputmode="numeric" required>
+            <button class="admin-primary-button" type="submit">Hifadhi mahudhurio</button>
+            <p class="admin-message" id="meetingMessage" role="status" aria-live="polite"></p>
+          </form>
+          <div class="admin-roster">
+            <h3>Ibada za karibuni</h3>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Tarehe</th><th>Ibada</th><th>Waliohudhuria</th></tr></thead>
+                <tbody id="meetingList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-card" id="memberAdminPanel" hidden>
+          <span class="section-kicker">WANACHAMA</span>
+          <h2 id="memberPanelTitle">Orodha ya washirika</h2>
+          <form id="memberForm" class="admin-form">
+            <label for="memberName">Jina kamili</label>
+            <input id="memberName" name="fullName" autocomplete="name" maxlength="120" required>
+            <label for="memberPhone">Namba ya simu (hiari)</label>
+            <input id="memberPhone" name="phone" type="tel" autocomplete="tel" maxlength="24">
+            <label for="memberStatus">Hali ya mshirika</label>
+            <select id="memberStatus" name="status" required>
+              <option value="unknown">Hana taarifa</option>
+              <option value="active">Hai</option>
+              <option value="inactive">Si hai</option>
+              <option value="moved">Amehama</option>
+            </select>
+            <button class="admin-primary-button" type="submit">Hifadhi mshirika</button>
+            <p class="admin-message" id="memberMessage" role="status" aria-live="polite"></p>
+          </form>
+          <h3>Hali za washirika</h3>
+          <p>Hali husasishwa hapa na mchungaji. Mahudhurio ya jumla ya ibada hayafuatilii watu mmoja mmoja.</p>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Jina</th><th>Simu</th><th>Hali</th><th>Hatua</th></tr></thead>
+              <tbody id="memberList"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card" id="incomeReviewPanel" hidden>
+          <span class="section-kicker" id="incomeReviewKicker">UTHIBITISHO</span>
+          <h2 id="incomeListTitle">Taarifa za mapato</h2>
+          <p id="incomeListDescription">Mchungaji anaweza kuhakiki taarifa zote; watumishi huona taarifa zao wenyewe.</p>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Tarehe</th><th>Aina</th><th>Kiasi</th><th>Aliyeingiza</th><th>Hali / hatua</th></tr></thead>
+              <tbody id="incomeList"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card" id="staffAdminPanel" hidden>
+          <span class="section-kicker">AKAUNTI</span>
+          <h2>Ongeza mtumishi</h2>
+          <p>Mchungaji pekee ndiye anaweza kutengeneza akaunti za katibu au shemasi.</p>
+          <form id="staffForm" class="admin-form">
+            <label for="staffName">Jina kamili</label>
+            <input id="staffName" name="fullName" autocomplete="name" maxlength="120" required>
+            <label for="staffUsername">Jina la kuingia</label>
+            <input id="staffUsername" name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}" required>
+            <label for="staffRole">Wadhifa</label>
+            <select id="staffRole" name="role" required>
+              <option value="secretary">Katibu</option>
+              <option value="deacon">Shemasi</option>
+            </select>
+            <label for="staffPassword">Password (angalau herufi 12)</label>
+            <input id="staffPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+            <label for="staffPin">PIN ya muda ya tarakimu 6</label>
+            <input id="staffPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" required>
+            <button class="admin-primary-button" type="submit">Unda akaunti</button>
+            <p class="admin-message" id="staffMessage" role="status" aria-live="polite"></p>
+          </form>
+          <h3>Akaunti za watumishi</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Jina</th><th>Wadhifa</th><th>Hali</th><th>Hatua</th></tr></thead>
+              <tbody id="staffList"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
