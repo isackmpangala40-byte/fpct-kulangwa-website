@@ -24,6 +24,18 @@ function validPin(value) {
   return typeof value === "string" && /^\d{6}$/.test(value);
 }
 
+function normalizePhone(value) {
+  return typeof value === "string" ? value.replace(/[\s()-]/g, "") : "";
+}
+
+function validPhone(value) {
+  return /^\+?[0-9]{9,15}$/.test(value);
+}
+
+function internalUsername() {
+  return `fpct${crypto.randomUUID().replaceAll("-", "").slice(0, 28)}`;
+}
+
 function dateToday() {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat("en", {
@@ -40,9 +52,13 @@ function auditId() {
   return crypto.randomUUID();
 }
 
-async function createUser(db, { fullName, username, role, password, pin }, actorId) {
-  if (!validUsername(username)) throw new HttpError(400, "Jina la kuingia liwe na herufi 3–32 bila nafasi.");
-  if (!validPassword(password)) throw new HttpError(400, "Password iwe na herufi zisizopungua 12.");
+async function createUser(db, { fullName, phone, username, role, password, pin }, actorId) {
+  phone = normalizePhone(phone);
+  if (!validPhone(phone)) throw new HttpError(400, "Weka namba sahihi ya simu.");
+  username ||= internalUsername();
+  password ||= `system-${crypto.randomUUID()}`;
+  if (!validUsername(username)) throw new HttpError(400, "Taarifa ya akaunti si sahihi.");
+  if (!validPassword(password)) throw new HttpError(400, "Taarifa ya akaunti si sahihi.");
   if (!validPin(pin)) throw new HttpError(400, "PIN lazima iwe na tarakimu 6.");
   if (!ROLES.includes(role)) throw new HttpError(400, "Aina ya akaunti si sahihi.");
 
@@ -51,11 +67,12 @@ async function createUser(db, { fullName, username, role, password, pin }, actor
   const id = crypto.randomUUID();
   const statements = [
     db.prepare(`
-      INSERT INTO users (id, full_name, username, role, password_hash, password_salt, pin_hash, pin_salt)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO users (id, full_name, phone, username, role, password_hash, password_salt, pin_hash, pin_salt)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       id,
       fullName,
+      phone,
       username.toLowerCase(),
       role,
       passwordRecord.hash,
@@ -66,14 +83,17 @@ async function createUser(db, { fullName, username, role, password, pin }, actor
   ];
 
   if (actorId) {
-    statements.push(auditStatement(db, actorId, "user.created", "user", id, { role, username: username.toLowerCase() }));
+    statements.push(auditStatement(db, actorId, "user.created", "user", id, { role, phone }));
   }
   try {
     await db.batch(statements);
   } catch (error) {
     const message = String(error?.message || "");
     if (message.includes("UNIQUE constraint failed: users.username")) {
-      throw new HttpError(409, "Jina hilo la kuingia tayari limetumika.");
+      throw new HttpError(409, "Namba ya simu imeshatumika kwenye akaunti nyingine.");
+    }
+    if (message.includes("UNIQUE constraint failed: users.phone")) {
+      throw new HttpError(409, "Namba hii ya simu tayari ina akaunti.");
     }
     if (message.includes("one_pastor_account") || message.includes("users.role")) {
       throw new HttpError(409, "Akaunti ya mchungaji tayari ipo.");
@@ -87,7 +107,7 @@ async function recordLoginFailure(
   db,
   identityHash,
   failureStatus = 401,
-  failureMessage = "Jina la kuingia, password au PIN si sahihi.",
+  failureMessage = "Cheo, namba ya simu au PIN si sahihi.",
   rateLimitMessage = "Majaribio mengi ya kuingia. Jaribu tena baada ya dakika 15."
 ) {
   const now = Date.now();
@@ -122,15 +142,15 @@ async function recordLoginFailure(
 async function login(request, env) {
   assertMethod(request, "POST");
   const body = await readJson(request);
-  const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
-  const password = typeof body.password === "string" ? body.password : "";
+  const role = typeof body.role === "string" ? body.role : "";
+  const phone = normalizePhone(body.phone);
   const pin = typeof body.pin === "string" ? body.pin : "";
-  if (!validUsername(username) || !password || password.length > 128 || !validPin(pin)) {
-    throw new HttpError(400, "Jaza jina la kuingia, password na PIN ya tarakimu 6.");
+  if (!ROLES.includes(role) || !validPhone(phone) || !validPin(pin)) {
+    throw new HttpError(400, "Chagua cheo, weka namba ya simu na PIN ya tarakimu 6.");
   }
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const identityHash = await sha256(`${ip}:${username}`);
+  const identityHash = await sha256(`${ip}:${role}:${phone}`);
   const now = Date.now();
   await env.DB.prepare(`
     DELETE FROM login_attempts
@@ -144,19 +164,16 @@ async function login(request, env) {
   }
 
   const user = await env.DB.prepare(`
-    SELECT id, full_name AS fullName, username, role, password_hash AS passwordHash,
-      password_salt AS passwordSalt, pin_hash AS pinHash, pin_salt AS pinSalt, is_active AS isActive
-    FROM users WHERE username = ?
-  `).bind(username).first();
+    SELECT id, full_name AS fullName, username, phone, role,
+      pin_hash AS pinHash, pin_salt AS pinSalt, is_active AS isActive
+    FROM users WHERE phone = ? AND role = ?
+  `).bind(phone, role).first();
 
-  const passwordOk = user
-    ? await verifySecret(password, user.passwordSalt, user.passwordHash)
-    : await verifySecret(password, "0".repeat(32), "0".repeat(64));
   const pinOk = user
     ? await verifySecret(pin, user.pinSalt, user.pinHash)
     : await verifySecret(pin, "0".repeat(32), "0".repeat(64));
 
-  if (!user || !user.isActive || !passwordOk || !pinOk) {
+  if (!user || !user.isActive || !pinOk) {
     await recordLoginFailure(env.DB, identityHash);
   }
 
@@ -206,14 +223,11 @@ async function bootstrap(request, env) {
   await env.DB.prepare("DELETE FROM login_attempts WHERE identity_hash = ?").bind(identityHash).run();
 
   const fullName = requiredText(body.fullName, "Jina kamili", 120);
-  if (!validUsername(body.username)) throw new HttpError(400, "Jina la kuingia liwe na herufi 3–32 bila nafasi.");
-  if (!validPassword(body.password)) throw new HttpError(400, "Password iwe na herufi zisizopungua 12.");
   if (!validPin(body.pin)) throw new HttpError(400, "PIN lazima iwe na tarakimu 6.");
   const id = await createUser(env.DB, {
     fullName,
-    username: body.username,
+    phone: body.phone,
     role: "pastor",
-    password: body.password,
     pin: body.pin
   });
   await env.DB.prepare(
@@ -222,7 +236,7 @@ async function bootstrap(request, env) {
 
   const token = await createSession(env.DB, id);
   return json({
-    user: { id, fullName, username: body.username.toLowerCase(), role: "pastor" }
+    user: { id, fullName, phone: normalizePhone(body.phone), role: "pastor" }
   }, 201, { "Set-Cookie": sessionCookie(token) });
 }
 
@@ -451,18 +465,17 @@ async function createStaffUser(request, env, user) {
   }
   const id = await createUser(env.DB, {
     fullName,
-    username: body.username,
+    phone: body.phone,
     role: body.role,
-    password: body.password,
     pin: body.pin
   }, user.id);
-  return json({ id, fullName, username: body.username.toLowerCase(), role: body.role }, 201);
+  return json({ id, fullName, phone: normalizePhone(body.phone), role: body.role }, 201);
 }
 
 async function listStaff(env, user) {
   requireRole(user, "pastor");
   const result = await env.DB.prepare(`
-    SELECT id, full_name AS fullName, username, role, is_active AS isActive, created_at AS createdAt
+    SELECT id, full_name AS fullName, phone, role, is_active AS isActive, created_at AS createdAt
     FROM users WHERE role != 'pastor' ORDER BY full_name COLLATE NOCASE
   `).all();
   return json({ users: result.results });
@@ -730,3 +743,4 @@ export async function onRequest({ request, env }) {
     return json({ error: "Hitilafu imetokea. Jaribu tena au wasiliana na msimamizi." }, 500);
   }
 }
+
