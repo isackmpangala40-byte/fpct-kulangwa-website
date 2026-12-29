@@ -165,6 +165,7 @@ function renderStaff(users) {
   users.forEach((user) => {
     const row = document.createElement("tr");
     addCell(row, user.fullName);
+    addCell(row, user.phone || "—");
     addCell(row, roleLabels[user.role] || user.role);
     const isActive = Boolean(user.isActive);
     const statusCell = document.createElement("td");
@@ -483,7 +484,7 @@ function handleStaffSubmit(event) {
   submitSafely(form, message, async () => {
     await api("users", postOptions(formValues(form)));
     form.reset();
-    showMessage(message, "Akaunti imetengenezwa. Mpe mtumishi password na PIN kwa njia salama.", true);
+    showMessage(message, "Akaunti imetengenezwa. Mtumishi aingie kwa cheo, namba hii ya simu na PIN yake.", true);
     await refreshData();
   });
 }
@@ -608,3 +609,4 @@ async function initialize() {
 }
 
 document.addEventListener("DOMContentLoaded", initialize, { once: true });
+
