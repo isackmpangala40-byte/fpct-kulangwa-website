@@ -83,7 +83,7 @@ export async function requireUser(request, db) {
 
   const tokenHash = await digest(token);
   const user = await db.prepare(`
-    SELECT u.id, u.full_name AS fullName, u.username, u.role
+    SELECT u.id, u.full_name AS fullName, u.username, u.phone, u.role
     FROM sessions s
     JOIN users u ON u.id = s.user_id
     WHERE s.token_hash = ? AND s.expires_at > ? AND u.is_active = 1
@@ -106,7 +106,8 @@ export function publicUser(user) {
   return {
     id: user.id,
     fullName: user.fullName,
-    username: user.username,
+    phone: user.phone,
     role: user.role
   };
 }
+

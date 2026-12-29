@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   full_name TEXT NOT NULL,
+  phone TEXT UNIQUE,
   username TEXT NOT NULL UNIQUE COLLATE NOCASE,
   role TEXT NOT NULL CHECK (role IN ('pastor', 'secretary', 'deacon')),
   password_hash TEXT NOT NULL,
@@ -88,6 +89,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
 );
 
 CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS users_phone_unique_idx ON users(phone) WHERE phone IS NOT NULL;
 CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON sessions(expires_at);
 CREATE UNIQUE INDEX IF NOT EXISTS one_pastor_account ON users(role) WHERE role = 'pastor';
 CREATE INDEX IF NOT EXISTS members_active_name_idx ON members(archived_at, full_name);
@@ -97,3 +99,4 @@ CREATE INDEX IF NOT EXISTS income_date_status_idx ON income_entries(income_date,
 CREATE INDEX IF NOT EXISTS income_category_status_idx ON income_entries(category, status);
 CREATE INDEX IF NOT EXISTS income_entered_by_idx ON income_entries(entered_by, created_at);
 CREATE INDEX IF NOT EXISTS audit_entity_idx ON audit_log(entity_type, entity_id, created_at);
+

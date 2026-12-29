@@ -40,12 +40,17 @@
     <section class="admin-card admin-auth-card" id="authPanel">
       <div id="loginPanel">
         <h2>Ingia kwenye mfumo</h2>
-        <p>Tumia jina la kuingia, password na PIN yako ya tarakimu 6.</p>
+        <p>Chagua cheo chako, kisha ingiza namba ya simu na PIN yako.</p>
         <form id="loginForm" class="admin-form">
-          <label for="loginUsername">Jina la kuingia</label>
-          <input id="loginUsername" name="username" autocomplete="username" required minlength="3" maxlength="32">
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required maxlength="128">
+          <label for="loginRole">Cheo</label>
+          <select id="loginRole" name="role" required>
+            <option value="">Chagua cheo</option>
+            <option value="pastor">Mchungaji</option>
+            <option value="secretary">Katibu</option>
+            <option value="deacon">Shemasi (Mweka Hazina)</option>
+          </select>
+          <label for="loginPhone">Namba ya simu</label>
+          <input id="loginPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24">
           <label for="loginPin">PIN ya tarakimu 6</label>
           <input id="loginPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
           <button class="admin-primary-button" type="submit">Ingia <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i></button>
@@ -55,16 +60,14 @@
 
       <div id="bootstrapPanel" hidden>
         <h2>Sanidi akaunti ya kwanza ya mchungaji</h2>
-        <p>Hatua hii hufanyika mara moja tu. Ingiza ufunguo wa usakinishaji uliowekwa kwenye Cloudflare.</p>
+        <p>Hatua hii hufanyika mara moja kwa kanisa hili. Weka taarifa za mchungaji; kila kanisa hutumia taarifa zake.</p>
         <form id="bootstrapForm" class="admin-form">
           <label for="bootstrapSecret">Ufunguo wa usakinishaji</label>
           <input id="bootstrapSecret" name="bootstrapSecret" type="password" autocomplete="off" required>
           <label for="bootstrapName">Jina kamili la mchungaji</label>
           <input id="bootstrapName" name="fullName" autocomplete="name" required maxlength="120">
-          <label for="bootstrapUsername">Jina la kuingia</label>
-          <input id="bootstrapUsername" name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}">
-          <label for="bootstrapPassword">Password mpya (angalau herufi 12)</label>
-          <input id="bootstrapPassword" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+          <label for="bootstrapPhone">Namba ya simu ya mchungaji</label>
+          <input id="bootstrapPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24">
           <label for="bootstrapPin">PIN mpya ya tarakimu 6</label>
           <input id="bootstrapPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" required>
           <button class="admin-primary-button" type="submit">Unda akaunti ya mchungaji</button>
@@ -280,16 +283,14 @@
           <form id="staffForm" class="admin-form">
             <label for="staffName">Jina kamili</label>
             <input id="staffName" name="fullName" autocomplete="name" maxlength="120" required>
-            <label for="staffUsername">Jina la kuingia</label>
-            <input id="staffUsername" name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}" required>
+            <label for="staffPhone">Namba ya simu</label>
+            <input id="staffPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required>
             <label for="staffRole">Wadhifa</label>
             <select id="staffRole" name="role" required>
               <option value="secretary">Katibu</option>
               <option value="deacon">Shemasi</option>
             </select>
-            <label for="staffPassword">Password (angalau herufi 12)</label>
-            <input id="staffPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
-            <label for="staffPin">PIN ya muda ya tarakimu 6</label>
+            <label for="staffPin">PIN ya tarakimu 6</label>
             <input id="staffPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" required>
             <button class="admin-primary-button" type="submit">Unda akaunti</button>
             <p class="admin-message" id="staffMessage" role="status" aria-live="polite"></p>
@@ -297,7 +298,7 @@
           <h3>Akaunti za watumishi</h3>
           <div class="admin-table-wrap">
             <table class="admin-table">
-              <thead><tr><th>Jina</th><th>Wadhifa</th><th>Hali</th><th>Hatua</th></tr></thead>
+              <thead><tr><th>Jina</th><th>Simu</th><th>Wadhifa</th><th>Hali</th><th>Hatua</th></tr></thead>
               <tbody id="staffList"></tbody>
             </table>
           </div>
@@ -307,3 +308,4 @@
   </main>
 </body>
 </html>
+
